@@ -8,6 +8,127 @@
 <meta name="description" content="ORION PROTOCOL — Beyond the Ordinary. An independent creative universe.">
 <title>ORION PROTOCOL | Beyond the Ordinary</title>
 
+/* ORION PROTOCOL MERCHANDISE STORE */
+.store {
+  background: #070d18;
+  border-top: 1px solid #16324e;
+}
+
+.store-intro {
+  margin-bottom: 35px;
+}
+
+.store-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-top: 35px;
+}
+
+.store-item {
+  background: linear-gradient(145deg, #101d30, #080e18);
+  border: 1px solid #1b4b73;
+  padding: 22px;
+}
+
+.product-art {
+  min-height: 180px;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, #123b60, #080e18 70%);
+  border: 1px solid #173b5c;
+  color: #56d8ff;
+  font-size: 48px;
+  margin-bottom: 18px;
+}
+
+.store-item h3 {
+  color: #65d5ff;
+  margin-bottom: 8px;
+}
+
+.store-item p {
+  color: #a8b9cc;
+  font-size: 14px;
+}
+
+.product-price {
+  color: #56d8ff;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+.store-button {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 11px 16px;
+  background: #087bea;
+  border: 1px solid #55cfff;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.store-button:hover {
+  background: #159fff;
+}
+
+.store-options {
+  margin-top: 35px;
+  padding: 25px;
+  background: #0b1422;
+  border: 1px solid #1b4b73;
+}
+
+.store-options label {
+  display: block;
+  color: #b5c5d9;
+  margin-top: 14px;
+  font-size: 14px;
+}
+
+.store-options input,
+.store-options select,
+.store-options textarea {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin-top: 6px;
+  background: #05080f;
+  color: white;
+  border: 1px solid #245078;
+  border-radius: 3px;
+}
+
+.cart-box {
+  margin-top: 30px;
+  padding: 25px;
+  background: #0b1422;
+  border: 1px solid #2485c7;
+}
+
+.cart-box h3 {
+  color: #65d5ff;
+}
+
+.cart-line {
+  padding: 10px 0;
+  border-bottom: 1px solid #203b55;
+  color: #c7d8eb;
+}
+
+.cart-total {
+  color: #56d8ff;
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+@media(max-width:700px) {
+  .store-grid {
+    grid-template-columns: 1fr;
+  }
+}
+  
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -121,6 +242,7 @@ section{padding:65px 7%}
 <a href="#about">ABOUT</a>
 <a href="#projects">PROJECTS</a>
 <a href="#channels">CHANNELS</a>
+<a href="#store">STORE</a>  
 <a href="#contact">CONTACT</a>
 </div>
 </nav>
@@ -154,6 +276,111 @@ Observe. Think. Create.
 <div class="symbol">✦</div>
 </section>
 
+<section id="store" class="store">
+
+  <div class="tag">05 / THE MERCHANDISE STORE</div>
+
+  <h2 class="heading">THE ORIGINALS.</h2>
+
+  <div class="store-intro">
+    <p class="muted">
+      Wear the identity. Express your individuality.
+      Discover official ORION PROTOCOL merchandise
+      and create something uniquely yours.
+    </p>
+  </div>
+
+  <div class="tag">OFFICIAL COLLECTION</div>
+
+  <div class="store-grid">
+
+    <div class="store-item">
+      <div class="product-art">✦</div>
+      <h3>THE CORE T-SHIRT</h3>
+      <p>Minimalist ORION PROTOCOL chest branding.</p>
+      <div class="product-price">Price on request</div>
+      <button class="store-button" onclick="addToCart('The Core T-shirt')">
+        ADD TO CART
+      </button>
+    </div>
+
+    <div class="store-item">
+      <div class="product-art">◈</div>
+      <h3>PROTOCOL HOODIE</h3>
+      <p>Premium futuristic streetwear design.</p>
+      <div class="product-price">Price on request</div>
+      <button class="store-button" onclick="addToCart('Protocol Hoodie')">
+        ADD TO CART
+      </button>
+    </div>
+
+    <div class="store-item">
+      <div class="product-art">⬡</div>
+      <h3>OP CAP</h3>
+      <p>Minimalist branded headwear.</p>
+      <div class="product-price">Price on request</div>
+      <button class="store-button" onclick="addToCart('OP Cap')">
+        ADD TO CART
+      </button>
+    </div>
+
+    <div class="store-item">
+      <div class="product-art">◉</div>
+      <h3>CUSTOM BOTTLE</h3>
+      <p>Personalized bottles with ORION branding.</p>
+      <div class="product-price">Price on request</div>
+      <button class="store-button" onclick="addToCart('Custom Bottle')">
+        ADD TO CART
+      </button>
+    </div>
+
+  </div>
+
+  <div class="store-options">
+    <div class="tag">CREATE YOUR OWN</div>
+    <h2 class="heading">CUSTOM COLLECTION</h2>
+
+    <p class="muted">
+      Have your own design? Submit your idea for
+      personalized merchandise.
+    </p>
+
+    <label>Merchandise type</label>
+    <select id="customType">
+      <option>T-shirt</option>
+      <option>Hoodie</option>
+      <option>Cap</option>
+      <option>Bottle</option>
+      <option>Mug</option>
+      <option>Phone case</option>
+      <option>Other</option>
+    </select>
+
+    <label>Your name</label>
+    <input id="customerName" type="text"
+      placeholder="Enter your name">
+
+    <label>Describe your design</label>
+    <textarea id="designDetails" rows="4"
+      placeholder="Describe the text, colours and design you want..."></textarea>
+
+    <button class="store-button" onclick="submitCustomOrder()">
+      REQUEST CUSTOM DESIGN
+    </button>
+  </div>
+
+  <div class="cart-box">
+    <h3>YOUR SHOPPING CART</h3>
+    <div id="cartItems">Your cart is empty.</div>
+    <div class="cart-total" id="cartCount">0 items</div>
+
+    <button class="store-button" onclick="checkoutCart()">
+      CONTINUE TO ORDER
+    </button>
+  </div>
+
+                             </section>
+      
 <section id="projects" class="projects">
 <div class="tag">02 / FEATURED PROJECTS</div>
 <h2 class="heading">Worlds in development.</h2>
@@ -236,6 +463,86 @@ CONTACT US ON WHATSAPP ↗
 href="https://wa.me/2347025402163"
 target="_blank" rel="noopener">WHATSAPP</a>
 
+const orionCart = {};
+
+function addToCart(product) {
+  orionCart[product] = (orionCart[product] || 0) + 1;
+  updateCart();
+}
+
+function updateCart() {
+  const container = document.getElementById("cartItems");
+  const count = document.getElementById("cartCount");
+
+  const products = Object.entries(orionCart);
+  const total = products.reduce((sum, item) => sum + item[1], 0);
+
+  if (products.length === 0) {
+    container.textContent = "Your cart is empty.";
+  } else {
+    container.innerHTML = products.map(([name, quantity]) =>
+      `<div class="cart-line">
+        ${name} — Quantity: ${quantity}
+        <button onclick="removeFromCart('${name}')">Remove</button>
+      </div>`
+    ).join("");
+  }
+
+  count.textContent = total + (total === 1 ? " item" : " items");
+}
+
+function removeFromCart(product) {
+  delete orionCart[product];
+  updateCart();
+}
+
+function checkoutCart() {
+  const products = Object.entries(orionCart);
+
+  if (!products.length) {
+    alert("Your cart is empty.");
+    return;
+  }
+
+  const order = products.map(([name, quantity]) =>
+    `${name} x ${quantity}`
+  ).join("\n");
+
+  const message =
+    "Hello ORION PROTOCOL. I would like to place an order:\n\n" +
+    order +
+    "\n\nPlease provide prices and ordering details.";
+
+  window.open(
+    "https://wa.me/2347025402163?text=" +
+    encodeURIComponent(message),
+    "_blank"
+  );
+}
+
+function submitCustomOrder() {
+  const type = document.getElementById("customType").value;
+  const name = document.getElementById("customerName").value.trim();
+  const details = document.getElementById("designDetails").value.trim();
+
+  if (!name || !details) {
+    alert("Please enter your name and describe your design.");
+    return;
+  }
+
+  const message =
+    "Hello ORION PROTOCOL. I want custom merchandise.\n\n" +
+    "Name: " + name +
+    "\nProduct: " + type +
+    "\nDesign details: " + details;
+
+  window.open(
+    "https://wa.me/2347025402163?text=" +
+    encodeURIComponent(message),
+    "_blank"
+  );
+}
+  
 </body>
   </html>
   
