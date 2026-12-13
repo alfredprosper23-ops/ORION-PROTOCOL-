@@ -380,8 +380,292 @@ Observe. Think. Create.
     </button>
   </div>
 
-                             </section>
-      
+                             </section> 
+<section id="orion-book-studio" class="orion-book-studio">
+  <style>
+    .orion-book-studio {
+      background: #080d1b;
+      color: #f4f7ff;
+      padding: 55px 20px;
+      border-top: 1px solid #123c70;
+    }
+    .orion-book-studio .book-container {
+      max-width: 900px;
+      margin: auto;
+    }
+    .orion-book-studio h2 {
+      color: #39a9ff;
+      text-align: center;
+      font-size: 2rem;
+    }
+    .orion-book-studio .book-intro {
+      text-align: center;
+      color: #b9c8dc;
+      margin-bottom: 30px;
+    }
+    .orion-book-studio label {
+      display: block;
+      margin: 16px 0 7px;
+      color: #dceaff;
+    }
+    .orion-book-studio input,
+    .orion-book-studio textarea,
+    .orion-book-studio select {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 13px;
+      background: #111c30;
+      color: white;
+      border: 1px solid #28517d;
+      border-radius: 7px;
+      font: inherit;
+    }
+    .orion-book-studio textarea {
+      min-height: 180px;
+      resize: vertical;
+    }
+    .orion-book-studio button {
+      background: #087ed0;
+      color: white;
+      border: 0;
+      padding: 12px 18px;
+      margin: 12px 7px 0 0;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .orion-book-studio button:hover {
+      background: #159cff;
+    }
+    .orion-book-studio .book-chapter {
+      background: #101b2e;
+      border: 1px solid #25466b;
+      padding: 15px;
+      margin-top: 15px;
+      border-radius: 8px;
+    }
+    .orion-book-studio .book-chapter h4 {
+      color: #55b6ff;
+      margin-top: 0;
+    }
+    .orion-book-studio .book-status {
+      color: #7fd3ff;
+      margin-top: 15px;
+    }
+  </style>
+
+  <div class="book-container">
+    <h2>ORION BOOK CREATION STUDIO</h2>
+    <p class="book-intro">
+      Bring your ideas to life. Create, organize and export your own manuscript.
+    </p>
+
+    <label for="orion-book-title">Book Title</label>
+    <input id="orion-book-title" type="text" placeholder="Enter your book title">
+
+    <label for="orion-book-author">Author Name</label>
+    <input id="orion-book-author" type="text" placeholder="Enter author's name">
+
+    <label for="orion-book-category">Book Category</label>
+    <select id="orion-book-category">
+      <option>Fiction</option>
+      <option>Non-fiction</option>
+      <option>Biography</option>
+      <option>Memoir</option>
+      <option>Fantasy</option>
+      <option>Science Fiction</option>
+      <option>Romance</option>
+      <option>Educational</option>
+      <option>Other</option>
+    </select>
+
+    <div style="margin-top:30px">
+      <h3>Write Your Chapters</h3>
+
+      <label for="orion-chapter-title">Chapter Title</label>
+      <input id="orion-chapter-title" type="text" placeholder="e.g. Chapter One">
+
+      <label for="orion-chapter-content">Chapter Content</label>
+      <textarea id="orion-chapter-content" placeholder="Start writing your chapter here..."></textarea>
+
+      <button type="button" id="orion-add-chapter">Add Chapter</button>
+    </div>
+
+    <div id="orion-chapter-list">
+      <h3>Your Chapters</h3>
+      <p>No chapters added yet.</p>
+    </div>
+
+    <div style="margin-top:25px">
+      <button type="button" id="orion-save-book">Save Draft</button>
+      <button type="button" id="orion-export-book">Export Manuscript</button>
+      <button type="button" id="orion-new-book">Start New Book</button>
+    </div>
+
+    <p class="book-status" id="orion-book-status" aria-live="polite"></p>
+  </div>
+
+  <script>
+  (() => {
+    const root = document.getElementById('orion-book-studio');
+    if (!root || root.dataset.initialized) return;
+    root.dataset.initialized = 'true';
+
+    const $ = id => root.querySelector('#' + id);
+    const title = $('orion-book-title');
+    const author = $('orion-book-author');
+    const category = $('orion-book-category');
+    const chapterTitle = $('orion-chapter-title');
+    const chapterContent = $('orion-chapter-content');
+    const chapterList = $('orion-chapter-list');
+    const status = $('orion-book-status');
+    let chapters = [];
+
+    function renderChapters() {
+      chapterList.replaceChildren();
+      const heading = document.createElement('h3');
+      heading.textContent = 'Your Chapters';
+      chapterList.appendChild(heading);
+
+      if (!chapters.length) {
+        const empty = document.createElement('p');
+        empty.textContent = 'No chapters added yet.';
+        chapterList.appendChild(empty);
+        return;
+      }
+
+      chapters.forEach((chapter, index) => {
+        const card = document.createElement('div');
+        card.className = 'book-chapter';
+
+        const heading = document.createElement('h4');
+        heading.textContent = chapter.title;
+
+        const words = document.createElement('p');
+        const count = chapter.content.trim()
+          ? chapter.content.trim().split(/\s+/).length : 0;
+        words.textContent = count + ' words';
+
+        const preview = document.createElement('p');
+        preview.textContent = chapter.content.slice(0, 180) +
+          (chapter.content.length > 180 ? '…' : '');
+
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.textContent = 'Remove Chapter';
+        remove.addEventListener('click', () => {
+          chapters.splice(index, 1);
+          renderChapters();
+        });
+
+        card.append(heading, words, preview, remove);
+        chapterList.appendChild(card);
+      });
+    }
+
+    function getBook() {
+      return {
+        title: title.value,
+        author: author.value,
+        category: category.value,
+        chapters
+      };
+    }
+
+    function loadBook(book) {
+      title.value = book.title || '';
+      author.value = book.author || '';
+      category.value = book.category || 'Fiction';
+      chapters = Array.isArray(book.chapters) ? book.chapters : [];
+      renderChapters();
+    }
+
+    $('orion-add-chapter').addEventListener('click', () => {
+      if (!chapterTitle.value.trim() || !chapterContent.value.trim()) {
+        status.textContent = 'Enter both a chapter title and its content.';
+        return;
+      }
+
+      chapters.push({
+        title: chapterTitle.value.trim(),
+        content: chapterContent.value.trim()
+      });
+
+      chapterTitle.value = '';
+      chapterContent.value = '';
+      renderChapters();
+      status.textContent = 'Chapter added.';
+    });
+
+    $('orion-save-book').addEventListener('click', () => {
+      try {
+        localStorage.setItem('orionBookDraft', JSON.stringify(getBook()));
+        status.textContent = 'Draft saved on this device and browser.';
+      } catch (error) {
+        status.textContent = 'Could not save draft. Check browser storage settings.';
+      }
+    });
+
+    $('orion-export-book').addEventListener('click', () => {
+      const book = getBook();
+
+      if (!book.title.trim()) {
+        status.textContent = 'Enter a book title before exporting.';
+        return;
+      }
+
+      const manuscript = [
+        book.title,
+        'By ' + (book.author || 'Unknown Author'),
+        'Category: ' + book.category,
+        '',
+        ...book.chapters.flatMap(chapter => [
+          chapter.title,
+          '',
+          chapter.content,
+          ''
+        ])
+      ].join('\n');
+
+      const blob = new Blob([manuscript], {
+        type: 'text/plain;charset=utf-8'
+      });
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = book.title.replace(/[^a-z0-9-_]/gi, '_') + '.txt';
+      link.click();
+      URL.revokeObjectURL(url);
+
+      status.textContent = 'Manuscript exported as a text file.';
+    });
+
+    $('orion-new-book').addEventListener('click', () => {
+      if (!confirm('Start a new book? Save your current draft first if needed.')) return;
+
+      loadBook({
+        title: '',
+        author: '',
+        category: 'Fiction',
+        chapters: []
+      });
+
+      status.textContent = 'New book started. Your saved draft remains in storage.';
+    });
+
+    try {
+      const saved = localStorage.getItem('orionBookDraft');
+      if (saved) loadBook(JSON.parse(saved));
+      else renderChapters();
+    } catch (error) {
+      renderChapters();
+      status.textContent = 'Could not load the previous draft.';
+    }
+  })();
+  </script>
+        </section>
+        
 <section id="projects" class="projects">
 <div class="tag">02 / FEATURED PROJECTS</div>
 <h2 class="heading">Worlds in development.</h2>
