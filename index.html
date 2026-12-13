@@ -259,6 +259,245 @@ Welcome to ORION PROTOCOL.
 <a href="#projects" class="button">EXPLORE THE UNIVERSE ↗</a>
 </header>
 
+<section id="orion-creative-services" class="orion-creative-services">
+  <style>
+    #orion-creative-services {
+      background: #080d1b;
+      color: #f4f7ff;
+      padding: 60px 20px;
+      border-top: 1px solid #174477;
+    }
+
+    #orion-creative-services .creative-container {
+      max-width: 1050px;
+      margin: auto;
+    }
+
+    #orion-creative-services .creative-heading {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    #orion-creative-services h2 {
+      color: #39a9ff;
+      font-size: 2rem;
+    }
+
+    #orion-creative-services .creative-intro {
+      color: #b9c8dc;
+      line-height: 1.7;
+    }
+
+    #orion-creative-services .creative-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin: 30px 0;
+    }
+
+    #orion-creative-services .creative-card {
+      background: #101b2e;
+      border: 1px solid #25466b;
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    #orion-creative-services .creative-card h3 {
+      color: #55b6ff;
+    }
+
+    #orion-creative-services .creative-card p {
+      color: #c4d0e0;
+      line-height: 1.6;
+    }
+
+    #orion-creative-services label {
+      display: block;
+      margin: 15px 0 7px;
+    }
+
+    #orion-creative-services input,
+    #orion-creative-services textarea,
+    #orion-creative-services select {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 13px;
+      background: #111c30;
+      color: white;
+      border: 1px solid #28517d;
+      border-radius: 7px;
+      font: inherit;
+    }
+
+    #orion-creative-services textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    #orion-creative-services button {
+      background: #087ed0;
+      color: white;
+      border: none;
+      border-radius: 7px;
+      padding: 14px 20px;
+      margin-top: 18px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #orion-creative-services button:hover {
+      background: #159cff;
+    }
+
+    #orion-creative-services .creative-form {
+      max-width: 700px;
+      margin: 35px auto 0;
+      padding: 25px;
+      background: #101b2e;
+      border: 1px solid #25466b;
+      border-radius: 12px;
+    }
+
+    #orion-creative-services .creative-note {
+      color: #9fb4ce;
+      font-size: 0.9rem;
+    }
+  </style>
+
+  <div class="creative-container">
+    <div class="creative-heading">
+      <h2>ORION CREATIVE SERVICES</h2>
+      <p class="creative-intro">
+        Ideas deserve to become reality. Explore our creative services
+        and tell us what you would like to create.
+      </p>
+    </div>
+
+    <div class="creative-grid">
+      <article class="creative-card">
+        <h3>Logo & Branding</h3>
+        <p>
+          Professional logos, brand identities, visual concepts
+          and branding materials.
+        </p>
+      </article>
+
+      <article class="creative-card">
+        <h3>Graphic Design</h3>
+        <p>
+          Posters, flyers, banners, social media graphics
+          and promotional designs.
+        </p>
+      </article>
+
+      <article class="creative-card">
+        <h3>Book & Publishing Design</h3>
+        <p>
+          Book covers, back covers, spine layouts and
+          publishing design assistance.
+        </p>
+      </article>
+
+      <article class="creative-card">
+        <h3>Custom Artwork</h3>
+        <p>
+          Original visual concepts, personalised artwork
+          and unique creative projects.
+        </p>
+      </article>
+
+      <article class="creative-card">
+        <h3>Digital Projects</h3>
+        <p>
+          Creative digital concepts, promotional content
+          and visual project development.
+        </p>
+      </article>
+
+      <article class="creative-card">
+        <h3>Special Requests</h3>
+        <p>
+          Have an idea that does not fit these categories?
+          Tell us what you have in mind.
+        </p>
+      </article>
+    </div>
+
+    <div class="creative-form">
+      <h3>Request a Creative Service</h3>
+      <p class="creative-intro">
+        Describe your project and send your request to ORION PROTOCOL.
+      </p>
+
+      <form id="orion-creative-form">
+        <label for="orion-client-name">Your Name</label>
+        <input id="orion-client-name" type="text"
+          placeholder="Enter your name" required>
+
+        <label for="orion-client-email">Email Address</label>
+        <input id="orion-client-email" type="email"
+          placeholder="Enter your email address" required>
+
+        <label for="orion-service-type">Choose a Service</label>
+        <select id="orion-service-type" required>
+          <option value="">Select a service</option>
+          <option>Logo & Branding</option>
+          <option>Graphic Design</option>
+          <option>Book & Publishing Design</option>
+          <option>Custom Artwork</option>
+          <option>Digital Projects</option>
+          <option>Special Request</option>
+        </select>
+
+        <label for="orion-project-details">Project Details</label>
+        <textarea id="orion-project-details"
+          placeholder="Describe what you want us to create..."
+          required></textarea>
+
+        <button type="submit">Send Project Request</button>
+
+        <p class="creative-note">
+          Your request will open WhatsApp so you can review and send it.
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+  (() => {
+    const form = document.getElementById('orion-creative-form');
+    if (!form || form.dataset.initialized) return;
+    form.dataset.initialized = 'true';
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+
+      const name = document.getElementById('orion-client-name').value.trim();
+      const email = document.getElementById('orion-client-email').value.trim();
+      const service = document.getElementById('orion-service-type').value;
+      const details = document.getElementById('orion-project-details').value.trim();
+
+      if (!name || !email || !service || !details) {
+        alert('Please complete all fields.');
+        return;
+      }
+
+      const message =
+        'ORION PROTOCOL - CREATIVE SERVICE REQUEST\n\n' +
+        'Name: ' + name + '\n' +
+        'Email: ' + email + '\n' +
+        'Service: ' + service + '\n' +
+        'Project Details: ' + details;
+
+      const whatsappURL =
+        'https://wa.me/2347025402163?text=' + encodeURIComponent(message);
+
+      window.open(whatsappURL, '_blank', 'noopener');
+    });
+  })();
+  </script>
+                                      </section>
+      
 <section id="about" class="about">
 <div>
 <div class="tag">01 / THE PROTOCOL</div>
