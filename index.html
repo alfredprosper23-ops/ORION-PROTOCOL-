@@ -471,7 +471,6 @@ Welcome to ORION PROTOCOL.
 
     form.addEventListener('submit', event => {
       event.preventDefault();
-
       const name = document.getElementById('orion-client-name').value.trim();
       const email = document.getElementById('orion-client-email').value.trim();
       const service = document.getElementById('orion-service-type').value;
@@ -492,7 +491,7 @@ Welcome to ORION PROTOCOL.
       const whatsappURL =
         'https://wa.me/2347025402163?text=' + encodeURIComponent(message);
 
-      window.open(whatsappURL, '_blank', 'noopener');
+      window.location.href=whatsappURL, '_blank', 'noopener';
     });
   })();
   </script>
@@ -596,11 +595,11 @@ Observe. Think. Create.
       <option>Other</option>
     </select>
 
-    <label>Your name</label>
+    <label for="customerName">Your name</label> 
     <input id="customerName" type="text"
       placeholder="Enter your name">
 
-    <label>Describe your design</label>
+    <label for="designDetails">Describe your design</label>
     <textarea id="designDetails" rows="4"
       placeholder="Describe the text, colours and design you want..."></textarea>
 
@@ -620,15 +619,8 @@ Observe. Think. Create.
   </div>
 
                              </section> 
-<section id="orion-book-studio" class="orion-book-studio">
-  <style>
-    .orion-book-studio {
-      background: #080d1b;
-      color: #f4f7ff;
-      padding: 55px 20px;
-      border-top: 1px solid #123c70;
-    }
-    .orion-book-studio .book-container {
+<section id="orion-book-studio" class="orion-book-studio
+   .orion-book-studio .book-container {
       max-width: 900px;
       margin: auto;
     }
