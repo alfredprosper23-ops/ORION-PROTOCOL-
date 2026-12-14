@@ -146,7 +146,25 @@ padding:18px 7%;
 display:flex;justify-content:space-between;
 align-items:center
 }
-.logo{font-size:19px;font-weight:900;letter-spacing:3px;color:#52caff}
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+.brand span {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
 nav a{font-size:13px;margin-left:18px;color:#c7d8eb}
 nav a:hover{color:#52caff}
 .hero{
@@ -220,7 +238,10 @@ flex-wrap:wrap;gap:12px;color:#8095ad;font-size:12px
 position:fixed;right:20px;bottom:20px;
 background:#087bea;color:white;padding:14px 18px;
 border:1px solid #55cfff;border-radius:30px;
-font-weight:bold;z-index:15
+<div class="brand">
+    <img src="orion-logo.png" alt="ORION PROTOCOL Logo">
+    <span>ORION PROTOCOL</span>
+</div>
 }
 @media(max-width:700px){
 nav{padding:16px 5%;flex-wrap:wrap;gap:10px}
