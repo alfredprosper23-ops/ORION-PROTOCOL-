@@ -150,8 +150,16 @@ align-items:center
     display: flex;
     align-items: center;
     gap: 12px;
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
 }
 
+.brand img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+}
 .brand img {
     width: 48px;
     height: 48px;
@@ -279,7 +287,10 @@ section{padding:65px 7%}
 <body>
 
 <nav>
-<div class="logo">✦ ORION PROTOCOL</div>
+<a href="index.html" class="brand">
+  <img src="orion-logo.png" alt="ORION PROTOCOL Logo">
+  <span>ORION PROTOCOL</span>
+</a>
 <div>
 <a href="#about">ABOUT</a>
 <a href="#projects">PROJECTS</a>
