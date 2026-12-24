@@ -1142,8 +1142,7 @@ function removeFromCart(product) {
   delete orionCart[product];
   updateCart();
 }
-
-
+  
 function checkoutCart() {
   const products = Object.entries(orionCart);
 
@@ -1157,15 +1156,19 @@ function checkoutCart() {
   ).join("\n");
 
   const message =
-    "ORION PROTOCOL - NEW ORDER\n\n" +
-    "Products:\n" + order +
-    "\n\nPlease confirm the prices and total amount.";
+    "ORION PROTOCOL | ORDER REQUEST\n\n" +
+    "Hello ORION PROTOCOL.\n\n" +
+    "I would like to place the following order:\n\n" +
+    order +
+    "\n\nPlease confirm the total price, " +
+    "availability and Zenith Bank payment instructions.\n\n" +
+    "Thank you.";
 
-  const whatsappURL =
+  window.open(
     "https://wa.me/2347025402163?text=" +
-    encodeURIComponent(message);
-
-  window.open(whatsappURL, "_blank");
+    encodeURIComponent(message),
+    "_blank"
+  );
 }
 
 function submitCustomOrder() {
