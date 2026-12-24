@@ -1143,6 +1143,7 @@ function removeFromCart(product) {
   updateCart();
 }
 
+
 function checkoutCart() {
   const products = Object.entries(orionCart);
 
@@ -1156,15 +1157,15 @@ function checkoutCart() {
   ).join("\n");
 
   const message =
-    "Hello ORION PROTOCOL. I would like to place an order:\n\n" +
-    order +
-    "\n\nPlease provide prices and ordering details.";
+    "ORION PROTOCOL - NEW ORDER\n\n" +
+    "Products:\n" + order +
+    "\n\nPlease confirm the prices and total amount.";
 
-  window.open(
+  const whatsappURL =
     "https://wa.me/2347025402163?text=" +
-    encodeURIComponent(message),
-    "_blank"
-  );
+    encodeURIComponent(message);
+
+  window.open(whatsappURL, "_blank");
 }
 
 function submitCustomOrder() {
