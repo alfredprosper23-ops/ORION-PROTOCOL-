@@ -7,7 +7,6 @@
 <meta name="description" content="ORION PROTOCOL — Beyond Imagination. An independent creative universe.">
 <title>ORION PROTOCOL | Beyond Imagination</title>
 <style>
-  count.textContent
 /* ORION PROTOCOL MERCHANDISE STORE */
 .store {
   background: #070d18;
@@ -282,8 +281,9 @@ flex-wrap:wrap;gap:12px;color:#8095ad;font-size:12px
   border-radius: 30px;
 }
 @media(max-width:700px){
-nav{padding:16px 5%;flex-wrap:wrap;gap:10px}
-nav a{margin-left:8px;font-size:11px}
+nav{padding:16px 5%;flex-wrap:wrap;gap:12px}
+nav>div{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px 14px}
+nav a{margin-left:0;font-size:11px}
 .about{grid-template-columns:1fr}
 .cards{grid-template-columns:1fr}
 .hero{
@@ -374,7 +374,9 @@ transform:translateY(0);
 <a href="#about">ABOUT</a>
 <a href="#projects">PROJECTS</a>
 <a href="#channels">CHANNELS</a>
-<a href="#store">STORE</a>  
+<a href="#store">STORE</a>
+<a href="#orion-creative-services">CREATIVE SERVICES</a>
+<a href="#orion-book-studio">BOOK STUDIO</a>
 <a href="#contact">CONTACT</a>
 </div>
 </nav>
@@ -997,8 +999,10 @@ Observe. Think. Create.
       const link = document.createElement('a');
       link.href = url;
       link.download = book.title.replace(/[^a-z0-9-_]/gi, '_') + '.txt';
+      document.body.appendChild(link);
       link.click();
-      URL.revokeObjectURL(url);
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
 
       status.textContent = 'Manuscript exported as a text file.';
     });
