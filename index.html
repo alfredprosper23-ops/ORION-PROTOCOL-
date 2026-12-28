@@ -403,21 +403,22 @@ transform:translateY(0);
   <span>ORION PROTOCOL</span>
 </a>
 <div class="nav-controls">
-  <div class="language-control">
-    <label for="orion-language">LANGUAGE</label>
-    <select id="orion-language">
-      <option value="en">English</option>
-    </select>
-  </div>
+<div class="language-control">
+<div class="language-control">
+  <label for="orion-language" data-i18n="nav.language">LANGUAGE</label>
+  <select id="orion-language">
+    <option value="en" data-i18n="language.english">English</option>
+  </select>
+</div>
 
-  <div>
-<a href="#about">ABOUT</a>
-<a href="#projects">PROJECTS</a>
-<a href="#channels">CHANNELS</a>
-<a href="#store">STORE</a>
-<a href="#orion-creative-services">CREATIVE SERVICES</a>
-<a href="#orion-book-studio">BOOK STUDIO</a>
-<a href="#contact">CONTACT</a>
+<div>
+  <a href="#about" data-i18n="nav.about">ABOUT</a>
+  <a href="#projects" data-i18n="nav.projects">PROJECTS</a>
+  <a href="#channels" data-i18n="nav.channels">CHANNELS</a>
+  <a href="#store" data-i18n="nav.store">STORE</a>
+  <a href="#orion-creative-services" data-i18n="nav.services">CREATIVE SERVICES</a>
+  <a href="#orion-book-studio" data-i18n="nav.bookstudio">BOOK STUDIO</a>
+  <a href="#contact" data-i18n="nav.contact">CONTACT</a>
 </div>
 </div>
 </nav>
@@ -882,6 +883,26 @@ Observe. Think. Create.
       color: #7fd3ff;
       margin-top: 15px;
     }
+  /* ORION GLOBAL LANGUAGE SYSTEM — RTL SUPPORT */
+
+html[dir="rtl"] {
+  direction: rtl;
+}
+
+html[dir="rtl"] body {
+  text-align: right;
+}
+
+html[dir="rtl"] .nav-controls,
+html[dir="rtl"] .language-control {
+  flex-direction: row-reverse;
+}
+
+html[dir="rtl"] input,
+html[dir="rtl"] textarea,
+html[dir="rtl"] select {
+  text-align: right;
+      }
   </style>
   <section id="orion-book-studio" class="orion-book-studio">
   <div class="book-container">
@@ -1327,6 +1348,98 @@ function submitCustomOrder() {
 }
   
 </script>
+  
+<script>
+/* ORION GLOBAL LANGUAGE SYSTEM */
+
+const ORION_LANGUAGE_KEY = "orionPreferredLanguage";
+
+const ORION_LANGUAGE_PACKS = {
+  en: {}
+};
+
+const ORION_RTL_LANGUAGES = [
+  "ar",
+  "fa",
+  "ur",
+  "ps"
+];
+
+function orionApplyLanguage(language) {
+  const availableLanguages = Object.keys(ORION_LANGUAGE_PACKS);
+
+  if (!availableLanguages.includes(language)) {
+    language = "en";
+  }
+
+  const translations = ORION_LANGUAGE_PACKS[language];
+
+  document.documentElement.lang = language;
+
+  document.documentElement.dir =
+    ORION_RTL_LANGUAGES.includes(language)
+      ? "rtl"
+      : "ltr";
+
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    const key = element.getAttribute("data-i18n");
+
+    if (translations[key] !== undefined) {
+      element.textContent = translations[key];
+    }
+  });
+
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+    const key = element.getAttribute("data-i18n-placeholder");
+
+    if (translations[key] !== undefined) {
+      element.placeholder = translations[key];
+    }
+  });
+
+  document.querySelectorAll("[data-i18n-title]").forEach(element => {
+    const key = element.getAttribute("data-i18n-title");
+
+    if (translations[key] !== undefined) {
+      element.title = translations[key];
+    }
+  });
+
+  const selector = document.getElementById("orion-language");
+
+  if (selector) {
+    selector.value = language;
+  }
+
+  try {
+    localStorage.setItem(ORION_LANGUAGE_KEY, language);
+  } catch (error) {
+    console.warn("Language preference could not be saved.");
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const selector = document.getElementById("orion-language");
+
+  let savedLanguage = "en";
+
+  try {
+    savedLanguage =
+      localStorage.getItem(ORION_LANGUAGE_KEY) || "en";
+  } catch (error) {
+    savedLanguage = "en";
+  }
+
+  orionApplyLanguage(savedLanguage);
+
+  if (selector) {
+    selector.addEventListener("change", event => {
+      orionApplyLanguage(event.target.value);
+    });
+  }
+});
+</script>
+
 </body>
 </html>
   
