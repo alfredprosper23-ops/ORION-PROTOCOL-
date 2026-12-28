@@ -424,14 +424,21 @@ transform:translateY(0);
 </nav>
 
 <header class="hero">
-<div class="tag">INDEPENDENT CREATIVE UNIVERSE</div>
-<h1>BEYOND<br><span>IMAGINATION.</span></h1>
-<p>
-A universe built on imagination, cinematic storytelling
-and ideas that refuse to stay ordinary.
-Welcome to ORION PROTOCOL.
-</p>
-<a href="#projects" class="button">EXPLORE THE UNIVERSE ↗</a>
+  <div class="tag" data-i18n="hero.tag">
+    INDEPENDENT CREATIVE UNIVERSE
+  </div>
+
+  <h1>BEYOND<br><span>IMAGINATION.</span></h1>
+
+  <p data-i18n="hero.description">
+    A universe built on imagination, cinematic storytelling
+    and ideas that refuse to stay ordinary.
+    Welcome to ORION PROTOCOL.
+  </p>
+
+  <a href="#projects" class="button" data-i18n="hero.button">
+    EXPLORE THE UNIVERSE ↗
+  </a>
 </header>
 
 <section id="orion-creative-services" class="orion-creative-services">
@@ -541,8 +548,8 @@ Welcome to ORION PROTOCOL.
 
   <div class="creative-container">
     <div class="creative-heading">
-      <h2>ORION CREATIVE SERVICES</h2>
-      <p class="creative-intro">
+      <h2 data-i18n="services.heading">ORION CREATIVE SERVICES</h2>
+      <p class="creative-intro" data-i18n="services.intro">
         Ideas deserve to become reality. Explore our creative services
         and tell us what you would like to create.
       </p>
@@ -550,48 +557,48 @@ Welcome to ORION PROTOCOL.
 
     <div class="creative-grid">
       <article class="creative-card">
-        <h3>Logo & Branding</h3>
-        <p>
+      <h3 data-i18n="services.logo">Logo & Branding</h3>
+        <p data-i18n="services.logo.desc">
           Professional logos, brand identities, visual concepts
           and branding materials.
         </p>
       </article>
 
       <article class="creative-card">
-        <h3>Graphic Design</h3>
-        <p>
+        <h3 data-i18n="services.graphic">Graphic Design</h3>
+        <p data-i18n="services.graphic.desc">
           Posters, flyers, banners, social media graphics
           and promotional designs.
         </p>
       </article>
 
       <article class="creative-card">
-        <h3>Book & Publishing Design</h3>
-        <p>
+        <h3 data-i18n="services.book">Book & Publishing Design</h3>
+        <p data-i18n="services.book.desc">
           Book covers, back covers, spine layouts and
           publishing design assistance.
         </p>
       </article>
 
       <article class="creative-card">
-        <h3>Custom Artwork</h3>
-        <p>
+        <h3 data-i18n="services.art">Custom Artwork</h3>
+        <p data-i18n="services.art.desc">
           Original visual concepts, personalised artwork
           and unique creative projects.
         </p>
       </article>
 
       <article class="creative-card">
-        <h3>Digital Projects</h3>
-        <p>
+        <h3 data-i18n="services.digital">Digital Projects</h3>
+        <p data-i18n="services.digital.desc">
           Creative digital concepts, promotional content
           and visual project development.
         </p>
       </article>
 
       <article class="creative-card">
-        <h3>Special Requests</h3>
-        <p>
+        <h3 data-i18n="services.special">Special Requests</h3>
+        <p data-i18n="services.special.desc">
           Have an idea that does not fit these categories?
           Tell us what you have in mind.
         </p>
@@ -599,39 +606,39 @@ Welcome to ORION PROTOCOL.
     </div>
 
     <div class="creative-form">
-      <h3>Request a Creative Service</h3>
-      <p class="creative-intro">
+   <h3 data-i18n="services.form.heading">Request a Creative Service</h3>
+   <p class="creative-intro" data-i18n="services.form.intro">
         Describe your project and send your request to ORION PROTOCOL.
       </p>
 
       <form id="orion-creative-form">
-        <label for="orion-client-name">Your Name</label>
+        <label for="orion-client-name" data-i18n="services.form.name">Your Name</label>
         <input id="orion-client-name" type="text"
-          placeholder="Enter your name" required>
+        placeholder="Enter your name" data-i18n-placeholder="services.form.name.placeholder" required>
 
-        <label for="orion-client-email">Email Address</label>
+        <label for="orion-client-email" data-i18n="services.form.email">Email Address</label>
         <input id="orion-client-email" type="email"
-          placeholder="Enter your email address" required>
+          placeholder="Enter your email address" data-i18n-placeholder="services.form.email.placeholder" required>
 
-        <label for="orion-service-type">Choose a Service</label>
+        <label for="orion-service-type" data-i18n="services.form.service">Choose a Service</label>
         <select id="orion-service-type" required>
-          <option value="">Select a service</option>
-          <option>Logo & Branding</option>
-          <option>Graphic Design</option>
-          <option>Book & Publishing Design</option>
-          <option>Custom Artwork</option>
-          <option>Digital Projects</option>
-          <option>Special Request</option>
-        </select>
+          <option value="" data-i18n="services.option.select">Select a service</option>
+          <option data-i18n="services.option.logo">Logo & Branding</option>
+          <option data-i18n="services.option.graphic">Graphic Design</option>
+          <option data-i18n="services.option.book">Book & Publishing Design</option>
+          <option data-i18n="services.option.art">Custom Artwork</option>
+          <option data-i18n="services.option.digital">Digital Projects</option>
+          <option data-i18n="services.option.special">Special Request</option>
+          </select>
 
-        <label for="orion-project-details">Project Details</label>
+        <label for="orion-project-details" data-i18n="services.form.details">Project Details</label>
         <textarea id="orion-project-details"
-          placeholder="Describe what you want us to create..."
+          placeholder="Describe what you want us to create..." data-i18n-placeholder="services.form.details.placeholder"
           required></textarea>
 
-        <button type="submit">Send Project Request</button>
+        <button type="submit" data-i18n="services.form.submit">Send Project Request</button>
 
-        <p class="creative-note">
+        <p class="creative-note" data-i18n="services.form.notice">
           Your request will open WhatsApp so you can review and send it.
         </p>
       </form>
@@ -692,58 +699,58 @@ Observe. Think. Create.
 
 <section id="store" class="store">
 
-  <div class="tag">05 / THE MERCHANDISE STORE</div>
+<div class="tag" data-i18n="store.tag">05 / THE MERCHANDISE STORE</div>
 
-  <h2 class="heading">THE ORIGINALS.</h2>
+<h2 class="heading" data-i18n="store.heading">THE ORIGINALS.</h2>
 
   <div class="store-intro">
-    <p class="muted">
+    <p class="muted" data-i18n="store.intro">
       Wear the identity. Express your individuality.
       Discover official ORION PROTOCOL merchandise
       and create something uniquely yours.
     </p>
   </div>
 
-  <div class="tag">OFFICIAL COLLECTION</div>
+  <div class="tag" data-i18n="store.official">OFFICIAL COLLECTION</div>
 
   <div class="store-grid">
 
     <div class="store-item">
       <div class="product-art">✦</div>
-      <h3>THE CORE T-SHIRT</h3>
-      <p>Minimalist ORION PROTOCOL chest branding.</p>
+      <h3 data-i18n="store.core.name">THE CORE T-SHIRT</h3>
+      <p data-i18n="store.core.desc">Minimalist ORION PROTOCOL chest branding.</p>
       <div class="product-price">Price on request</div>
-      <button class="store-button" onclick="addToCart('The Core T-shirt')">
+      <button class="store-button" onclick="addToCart('The Core T-shirt')" data-i18n="store.add">
         ADD TO CART
       </button>
     </div>
 
     <div class="store-item">
       <div class="product-art">◈</div>
-      <h3>PROTOCOL HOODIE</h3>
-      <p>Premium futuristic streetwear design.</p>
+      <h3 data-i18n="store.hoodie.name">PROTOCOL HOODIE</h3>
+      <p data-i18n="store.hoodie.desc">Premium futuristic streetwear design.</p>
       <div class="product-price">Price on request</div>
       <button class="store-button" onclick="addToCart('Protocol Hoodie')">
         ADD TO CART
       </button>
     </div>
-
+    
     <div class="store-item">
       <div class="product-art">⬡</div>
-      <h3>OP CAP</h3>
-      <p>Minimalist branded headwear.</p>
-      <div class="product-price">Price on request</div>
-      <button class="store-button" onclick="addToCart('OP Cap')">
+      <h3 data-i18n="store.cap.name">OP CAP</h3>
+      <p data-i18n="store.cap.desc">Minimalist branded headwear.</p>
+      <div class="product-price" data-i18n="store.price">Price on request</div>
+      <button class="store-button" onclick="addToCart('OP Cap')" data-i18n="store.add">
         ADD TO CART
       </button>
     </div>
 
     <div class="store-item">
       <div class="product-art">◉</div>
-      <h3>CUSTOM BOTTLE</h3>
-      <p>Personalized bottles with ORION branding.</p>
-      <div class="product-price">Price on request</div>
-      <button class="store-button" onclick="addToCart('Custom Bottle')">
+      <h3 data-i18n="store.bottle.name">CUSTOM BOTTLE</h3>
+      <p data-i18n="store.bottle.desc">Personalized bottles with ORION branding.</p>
+      <div class="product-price" data-i18n="store.price">Price on request</div>
+      <button class="store-button" onclick="addToCart('Custom Bottle')" data-i18n="store.add">
         ADD TO CART
       </button>
     </div>
@@ -751,74 +758,72 @@ Observe. Think. Create.
   </div>
 
   <div class="store-options">
-    <div class="tag">CREATE YOUR OWN</div>
-    <h2 class="heading">CUSTOM COLLECTION</h2>
+    <div class="tag" data-i18n="store.custom.tag">CREATE YOUR OWN</div>
+    <h2 class="heading" data-i18n="store.custom.heading">CUSTOM COLLECTION</h2>
 
-    <p class="muted">
-      Have your own design? Submit your idea for
-      personalized merchandise.
+    <p class="muted" data-i18n="store.custom.intro">
+      Have your own design? Submit your idea for personalized merchandise.
     </p>
 
-    <label for="customType">Merchandise type</label>
+    <label for="customType" data-i18n="store.custom.type">Merchandise type</label>
     <select id="customType">
-      <option>T-shirt</option>
-      <option>Hoodie</option>
-      <option>Cap</option>
-      <option>Bottle</option>
-      <option>Mug</option>
-      <option>Phone case</option>
-      <option>Other</option>
+      <option data-i18n="store.option.tshirt">T-shirt</option>
+      <option data-i18n="store.option.hoodie">Hoodie</option>
+      <option data-i18n="store.option.cap">Cap</option>
+      <option data-i18n="store.option.bottle">Bottle</option>
+      <option data-i18n="store.option.mug">Mug</option>
+      <option data-i18n="store.option.phone">Phone case</option>
+      <option data-i18n="store.option.other">Other</option>
     </select>
 
-    <label for="customerName">Your name</label> 
+    <label for="customerName" data-i18n="store.custom.name">Your name</label>
     <input id="customerName" type="text"
-      placeholder="Enter your name">
+      placeholder="Enter your name"
+      data-i18n-placeholder="store.custom.name.placeholder">
 
-    <label for="designDetails">Describe your design</label>
+    <label for="designDetails" data-i18n="store.custom.details">Describe your design</label>
     <textarea id="designDetails" rows="4"
-      placeholder="Describe the text, colours and design you want..."></textarea>
+      placeholder="Describe the text, colours and design you want..."
+      data-i18n-placeholder="store.custom.details.placeholder"></textarea>
 
-    <button class="store-button" onclick="submitCustomOrder()">
+    <button class="store-button" onclick="submitCustomOrder()" data-i18n="store.custom.submit">
       REQUEST CUSTOM DESIGN
     </button>
   </div>
+
   <div class="store-options">
-  <div class="tag">GLOBAL SHIPPING</div>
-  <h2 class="heading">WORLDWIDE DELIVERY</h2>
+    <div class="tag" data-i18n="store.shipping.tag">GLOBAL SHIPPING</div>
+    <h2 class="heading" data-i18n="store.shipping.heading">WORLDWIDE DELIVERY</h2>
 
-  <p class="muted">
-    ORION PROTOCOL currently delivers to selected
-    major countries worldwide.
-  </p>
+    <p class="muted" data-i18n="store.shipping.intro">
+      ORION PROTOCOL currently delivers to selected major countries worldwide.
+    </p>
 
-  <p class="muted">
-    Island destinations and other locations outside
-    our standard delivery network may be available
-    through special delivery arrangements.
-  </p>
+    <p class="muted" data-i18n="store.shipping.islands">
+      Island destinations and other locations outside our standard delivery network may be available through special delivery arrangements.
+    </p>
 
-  <p class="muted">
-    Special deliveries require individual shipping
-    confirmation and a separate quote based on
-    destination, package weight and courier availability.
-  </p>
+    <p class="muted" data-i18n="store.shipping.quote">
+      Special deliveries require individual shipping confirmation and a separate quote based on destination, package weight and courier availability.
+    </p>
 
-  <p class="muted">
-    All special delivery costs will be confirmed
-    before payment.
-  </p>
+    <p class="muted" data-i18n="store.shipping.payment">
+      All special delivery costs will be confirmed before payment.
+    </p>
   </div>
+
   <div class="cart-box">
-    <h3>YOUR SHOPPING CART</h3>
+    <h3 data-i18n="store.cart.heading">YOUR SHOPPING CART</h3>
     <div id="cartItems">Your cart is empty.</div>
     <div class="cart-total" id="cartCount">0 items</div>
 
-    <button class="store-button" onclick="checkoutCart()">
+    <button class="store-button" onclick="checkoutCart()" data-i18n="store.cart.checkout">
       CONTINUE TO ORDER
     </button>
   </div>
 
-                             </section> 
+</section>
+
 <style>
    .orion-book-studio .book-container {
       max-width: 900px;
@@ -883,6 +888,96 @@ Observe. Think. Create.
       color: #7fd3ff;
       margin-top: 15px;
     }
+    
+<section id="orion-book-studio" class="orion-book-studio">
+  <div class="book-container">
+
+    <h2 data-i18n="book.heading">ORION BOOK CREATION STUDIO</h2>
+
+    <p class="book-intro" data-i18n="book.intro">
+      Bring your ideas to life. Create, organize and export your own manuscript.
+    </p>
+
+    <label for="orion-book-title" data-i18n="book.title">
+      Book Title
+    </label>
+    <input id="orion-book-title" type="text"
+      placeholder="Enter your book title"
+      data-i18n-placeholder="book.title.placeholder">
+
+    <label for="orion-book-author" data-i18n="book.author">
+      Author Name
+    </label>
+    <input id="orion-book-author" type="text"
+      placeholder="Enter author's name"
+      data-i18n-placeholder="book.author.placeholder">
+
+    <label for="orion-book-category" data-i18n="book.category">
+      Book Category
+    </label>
+    <select id="orion-book-category">
+      <option data-i18n="book.category.fiction">Fiction</option>
+      <option data-i18n="book.category.nonfiction">Non-fiction</option>
+      <option data-i18n="book.category.biography">Biography</option>
+      <option data-i18n="book.category.memoir">Memoir</option>
+      <option data-i18n="book.category.fantasy">Fantasy</option>
+      <option data-i18n="book.category.scifi">Science Fiction</option>
+      <option data-i18n="book.category.romance">Romance</option>
+      <option data-i18n="book.category.educational">Educational</option>
+      <option data-i18n="book.category.other">Other</option>
+    </select>
+
+    <div style="margin-top:30px">
+      <h3 data-i18n="book.write">Write Your Chapters</h3>
+
+      <label for="orion-chapter-title" data-i18n="book.chapter.title">
+        Chapter Title
+      </label>
+      <input id="orion-chapter-title" type="text"
+        placeholder="e.g. Chapter One"
+        data-i18n-placeholder="book.chapter.title.placeholder">
+
+      <label for="orion-chapter-content" data-i18n="book.chapter.content">
+        Chapter Content
+      </label>
+      <textarea id="orion-chapter-content"
+        placeholder="Start writing your chapter here..."
+        data-i18n-placeholder="book.chapter.content.placeholder"></textarea>
+
+      <button type="button" id="orion-add-chapter"
+        data-i18n="book.add.chapter">
+        Add Chapter
+      </button>
+    </div>
+
+    <div id="orion-chapter-list">
+      <h3 data-i18n="book.chapters">Your Chapters</h3>
+      <p data-i18n="book.empty">No chapters added yet.</p>
+    </div>
+
+    <div style="margin-top:25px">
+      <button type="button" id="orion-save-book"
+        data-i18n="book.save">
+        Save Draft
+      </button>
+
+      <button type="button" id="orion-export-book"
+        data-i18n="book.export">
+        Export Manuscript
+      </button>
+
+      <button type="button" id="orion-new-book"
+        data-i18n="book.new">
+        Start New Book
+      </button>
+    </div>
+
+    <p class="book-status" id="orion-book-status"
+      aria-live="polite"></p>
+
+  </div>
+</section>
+<script>
   /* ORION GLOBAL LANGUAGE SYSTEM — RTL SUPPORT */
 
 html[dir="rtl"] {
@@ -904,293 +999,9 @@ html[dir="rtl"] select {
   text-align: right;
       }
   </style>
-  <section id="orion-book-studio" class="orion-book-studio">
-  <div class="book-container">
-    <h2>ORION BOOK CREATION STUDIO</h2>
-    <p class="book-intro">
-      Bring your ideas to life. Create, organize and export your own manuscript.
-    </p>
 
-    <label for="orion-book-title">Book Title</label>
-    <input id="orion-book-title" type="text" placeholder="Enter your book title">
 
-    <label for="orion-book-author">Author Name</label>
-    <input id="orion-book-author" type="text" placeholder="Enter author's name">
-
-    <label for="orion-book-category">Book Category</label>
-    <select id="orion-book-category">
-      <option>Fiction</option>
-      <option>Non-fiction</option>
-      <option>Biography</option>
-      <option>Memoir</option>
-      <option>Fantasy</option>
-      <option>Science Fiction</option>
-      <option>Romance</option>
-      <option>Educational</option>
-      <option>Other</option>
-    </select>
-
-    <div style="margin-top:30px">
-      <h3>Write Your Chapters</h3>
-
-      <label for="orion-chapter-title">Chapter Title</label>
-      <input id="orion-chapter-title" type="text" placeholder="e.g. Chapter One">
-
-      <label for="orion-chapter-content">Chapter Content</label>
-      <textarea id="orion-chapter-content" placeholder="Start writing your chapter here..."></textarea>
-
-      <button type="button" id="orion-add-chapter">Add Chapter</button>
-    </div>
-
-    <div id="orion-chapter-list">
-      <h3>Your Chapters</h3>
-      <p>No chapters added yet.</p>
-    </div>
-
-    <div style="margin-top:25px">
-      <button type="button" id="orion-save-book">Save Draft</button>
-      <button type="button" id="orion-export-book">Export Manuscript</button>
-      <button type="button" id="orion-new-book">Start New Book</button>
-    </div>
-
-    <p class="book-status" id="orion-book-status" aria-live="polite"></p>
-  </div>
-    <script>
-(() => {
-  const root = document.getElementById('orion-book-studio');
-  if (!root || root.dataset.initialized) return;
-  root.dataset.initialized = 'true';
-
-  const $ = id => root.querySelector('#' + id);
-  const title = $('orion-book-title');
-  const author = $('orion-book-author');
-  const category = $('orion-book-category');
-  const chapterTitle = $('orion-chapter-title');
-  const chapterContent = $('orion-chapter-content');
-  const chapterList = $('orion-chapter-list');
-  const status = $('orion-book-status');
-
-  const STORAGE_KEY = 'orionBookDraft';
-  let chapters = [];
-  let saveTimer;
-
-  function getBook() {
-    return {
-      title: title.value,
-      author: author.value,
-      category: category.value,
-      chapters,
-      pendingChapter: {
-        title: chapterTitle.value,
-        content: chapterContent.value
-      }
-    };
-  }
-
-  function saveBook() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(getBook()));
-      status.textContent = 'Automatically saved on this device.';
-    } catch (error) {
-      status.textContent = 'Could not save. Check browser storage settings.';
-    }
-  }
-
-  function scheduleAutoSave() {
-    clearTimeout(saveTimer);
-    saveTimer = setTimeout(saveBook, 500);
-  }
-
-  function loadBook(book) {
-    title.value = book.title || '';
-    author.value = book.author || '';
-    category.value = book.category || 'Fiction';
-
-    chapters = Array.isArray(book.chapters)
-      ? book.chapters.filter(chapter =>
-          chapter &&
-          typeof chapter.title === 'string' &&
-          typeof chapter.content === 'string'
-        )
-      : [];
-
-    chapterTitle.value = book.pendingChapter?.title || '';
-    chapterContent.value = book.pendingChapter?.content || '';
-
-    renderChapters();
-  }
-
-  function renderChapters() {
-    chapterList.replaceChildren();
-
-    const heading = document.createElement('h3');
-    heading.textContent = 'Your Chapters';
-    chapterList.appendChild(heading);
-
-    if (!chapters.length) {
-      const empty = document.createElement('p');
-      empty.textContent = 'No chapters added yet.';
-      chapterList.appendChild(empty);
-      return;
-    }
-
-    chapters.forEach((chapter, index) => {
-      const card = document.createElement('div');
-      card.className = 'book-chapter';
-
-      const heading = document.createElement('h4');
-      heading.textContent = chapter.title;
-
-      const words = document.createElement('p');
-      const count = chapter.content.trim()
-        ? chapter.content.trim().split(/\s+/).length
-        : 0;
-      words.textContent = count + ' words';
-
-      const preview = document.createElement('p');
-      preview.textContent = chapter.content.slice(0, 180) +
-        (chapter.content.length > 180 ? '…' : '');
-
-      const remove = document.createElement('button');
-      remove.type = 'button';
-      remove.textContent = 'Remove Chapter';
-
-      remove.addEventListener('click', () => {
-        chapters.splice(index, 1);
-        renderChapters();
-        saveBook();
-      });
-
-      card.append(heading, words, preview, remove);
-      chapterList.appendChild(card);
-    });
-  }
-
-  [title, author, category, chapterTitle, chapterContent]
-    .forEach(field => {
-      field.addEventListener('input', scheduleAutoSave);
-      field.addEventListener('change', scheduleAutoSave);
-    });
-
-  $('orion-add-chapter').addEventListener('click', () => {
-    if (!chapterTitle.value.trim() || !chapterContent.value.trim()) {
-      status.textContent =
-        'Enter both a chapter title and its content.';
-      return;
-    }
-
-    chapters.push({
-      title: chapterTitle.value.trim(),
-      content: chapterContent.value.trim()
-    });
-
-    chapterTitle.value = '';
-    chapterContent.value = '';
-
-    renderChapters();
-    saveBook();
-    status.textContent = 'Chapter added and saved.';
-  });
-
-  $('orion-save-book').addEventListener('click', () => {
-    clearTimeout(saveTimer);
-    saveBook();
-  });
-
-  $('orion-export-book').addEventListener('click', () => {
-    const book = getBook();
-
-    if (!book.title.trim()) {
-      status.textContent =
-        'Enter a book title before exporting.';
-      return;
-    }
-
-    const manuscript = [
-      book.title,
-      'By ' + (book.author || 'Unknown Author'),
-      'Category: ' + book.category,
-      '',
-      ...book.chapters.flatMap(chapter => [
-        chapter.title,
-        '',
-        chapter.content,
-        ''
-      ])
-    ].join('\n');
-
-    const blob = new Blob([manuscript], {
-      type: 'text/plain;charset=utf-8'
-    });
-
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-
-    link.href = url;
-    link.download =
-      book.title.replace(/[^a-z0-9-_]/gi, '_') + '.txt';
-
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-
-    status.textContent = 'Manuscript exported as a text file.';
-  });
-
-  $('orion-new-book').addEventListener('click', () => {
-    if (!confirm(
-      'Start a new book? Your current saved draft will be replaced. Export it first if you want to keep a separate copy.'
-    )) return;
-
-    clearTimeout(saveTimer);
-
-    loadBook({
-      title: '',
-      author: '',
-      category: 'Fiction',
-      chapters: [],
-      pendingChapter: { title: '', content: '' }
-    });
-
-    saveBook();
-    status.textContent = 'New book started.';
-  });
-
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-
-    if (saved) {
-      loadBook(JSON.parse(saved));
-      status.textContent = 'Previous draft restored.';
-    } else {
-      renderChapters();
-    }
-  } catch (error) {
-    renderChapters();
-    status.textContent = 'Could not load the previous draft.';
-  }
-
-  window.addEventListener('pagehide', () => {
-    clearTimeout(saveTimer);
-    saveBook();
-  });
-})();
-      </script>
-        
-        </section>
-        
-<section id="projects" class="projects">
-<div class="tag">02 / FEATURED PROJECTS</div>
-<h2 class="heading">Worlds in development.</h2>
-<p class="muted">
-Explore the stories and creative universes being developed
-under ORION PROTOCOL.
-</p>
-
-<div class="project">
-<div class="status">FEATURED CINEMATIC UNIVERSE</div>
+      FEATURED CINEMATIC UNIVERSE</div>
 <h3>THE FORGOTTEN ONE</h3>
 <p class="muted">
 A dark science-fiction story set in a future Earth,
@@ -1355,7 +1166,113 @@ function submitCustomOrder() {
 const ORION_LANGUAGE_KEY = "orionPreferredLanguage";
 
 const ORION_LANGUAGE_PACKS = {
-  en: {}
+  en: {
+    "language.english": "English",
+
+    "nav.language": "LANGUAGE",
+    "nav.about": "ABOUT",
+    "nav.projects": "PROJECTS",
+    "nav.channels": "CHANNELS",
+    "nav.store": "STORE",
+    "nav.services": "CREATIVE SERVICES",
+    "nav.bookstudio": "BOOK STUDIO",
+    "nav.contact": "CONTACT",
+
+    "hero.tag": "INDEPENDENT CREATIVE UNIVERSE",
+    "hero.description": "A universe built on imagination, cinematic storytelling and ideas that refuse to stay ordinary. Welcome to ORION PROTOCOL.",
+    "hero.button": "EXPLORE THE UNIVERSE ↗",
+
+    "services.heading": "ORION CREATIVE SERVICES",
+    "services.intro": "Ideas deserve to become reality. Explore our creative services and tell us what you would like to create.",
+
+    "services.logo": "Logo & Branding",
+    "services.logo.desc": "Professional logos, brand identities, visual concepts and branding materials.",
+
+    "services.graphic": "Graphic Design",
+    "services.graphic.desc": "Posters, flyers, banners, social media graphics and promotional designs.",
+
+    "services.book": "Book & Publishing Design",
+    "services.book.desc": "Book covers, back covers, spine layouts and publishing design assistance.",
+
+    "services.art": "Custom Artwork",
+    "services.art.desc": "Original visual concepts, personalised artwork and unique creative projects.",
+
+    "services.digital": "Digital Projects",
+    "services.digital.desc": "Creative digital concepts, promotional content and visual project development.",
+
+    "services.special": "Special Requests",
+    "services.special.desc": "Have an idea that does not fit these categories? Tell us what you have in mind.",
+
+    "services.form.heading": "Request a Creative Service",
+    "services.form.intro": "Describe your project and send your request to ORION PROTOCOL.",
+    "services.form.name": "Your Name",
+    "services.form.email": "Email Address",
+    "services.form.service": "Choose a Service",
+    "services.form.details": "Project Details",
+    "services.form.submit": "Send Project Request",
+    "services.form.notice": "Your request will open WhatsApp so you can review and send it.",
+
+    "services.form.name.placeholder": "Enter your name",
+    "services.form.email.placeholder": "Enter your email address",
+    "services.form.details.placeholder": "Describe what you want us to create...",
+
+    "services.option.select": "Select a service",
+    "services.option.logo": "Logo & Branding",
+    "services.option.graphic": "Graphic Design",
+    "services.option.book": "Book & Publishing Design",
+    "services.option.art": "Custom Artwork",
+    "services.option.digital": "Digital Projects",
+    "services.option.special": "Special Request",
+    
+    "store.tag": "05 / THE MERCHANDISE STORE",
+    "store.heading": "THE ORIGINALS.",
+    "store.intro": "Wear the identity. Express your individuality. Discover official ORION PROTOCOL merchandise and create something uniquely yours.",
+    "store.official": "OFFICIAL COLLECTION",
+
+    "store.core.name": "THE CORE T-SHIRT",
+    "store.core.desc": "Minimalist ORION PROTOCOL chest branding.",
+
+    "store.hoodie.name": "PROTOCOL HOODIE",
+    "store.hoodie.desc": "Premium futuristic streetwear design.",
+
+    "store.cap.name": "OP CAP",
+    "store.cap.desc": "Minimalist branded headwear.",
+
+    "store.bottle.name": "CUSTOM BOTTLE",
+    "store.bottle.desc": "Personalized bottles with ORION branding.",
+
+    "store.price": "Price on request",
+    "store.add": "ADD TO CART",
+
+    "store.custom.tag": "CREATE YOUR OWN",
+    "store.custom.heading": "CUSTOM COLLECTION",
+    "store.custom.intro": "Have your own design? Submit your idea for personalized merchandise.",
+    "store.custom.type": "Merchandise type",
+    "store.custom.name": "Your name",
+    "store.custom.details": "Describe your design",
+    "store.custom.submit": "REQUEST CUSTOM DESIGN",
+    "store.custom.name.placeholder": "Enter your name",
+    "store.custom.details.placeholder": "Describe the text, colours and design you want...",
+
+    "store.option.tshirt": "T-shirt",
+    "store.option.hoodie": "Hoodie",
+    "store.option.cap": "Cap",
+    "store.option.bottle": "Bottle",
+    "store.option.mug": "Mug",
+    "store.option.phone": "Phone case",
+    "store.option.other": "Other",
+
+    "store.shipping.tag": "GLOBAL SHIPPING",
+    "store.shipping.heading": "WORLDWIDE DELIVERY",
+    "store.shipping.intro": "ORION PROTOCOL currently delivers to selected major countries worldwide.",
+    "store.shipping.islands": "Island destinations and other locations outside our standard delivery network may be available through special delivery arrangements.",
+    "store.shipping.quote": "Special deliveries require individual shipping confirmation and a separate quote based on destination, package weight and courier availability.",
+    "store.shipping.payment": "All special delivery costs will be confirmed before payment.",
+
+    "store.cart.heading": "YOUR SHOPPING CART",
+    "store.cart.checkout": "CONTINUE TO ORDER"
+
+  }
 };
 
 const ORION_RTL_LANGUAGES = [
