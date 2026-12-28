@@ -173,6 +173,38 @@ align-items:center
   }
 nav a{font-size:13px;margin-left:18px;color:#c7d8eb}
 nav a:hover{color:#52caff}
+.nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.language-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.language-control label {
+  color: #53dcff;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.language-control select {
+  background: #0b1422;
+  color: #65d5ff;
+  border: 1px solid #1b4b73;
+  padding: 9px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.language-control select:focus {
+  outline: 1px solid #53dcff;
+}
 .hero{
 min-height:85vh;
 padding:120px 8%;
@@ -370,7 +402,15 @@ transform:translateY(0);
 <img src="logo.png" alt="ORION PROTOCOL Logo">
   <span>ORION PROTOCOL</span>
 </a>
-<div>
+<div class="nav-controls">
+  <div class="language-control">
+    <label for="orion-language">LANGUAGE</label>
+    <select id="orion-language">
+      <option value="en">English</option>
+    </select>
+  </div>
+
+  <div>
 <a href="#about">ABOUT</a>
 <a href="#projects">PROJECTS</a>
 <a href="#channels">CHANNELS</a>
@@ -378,6 +418,7 @@ transform:translateY(0);
 <a href="#orion-creative-services">CREATIVE SERVICES</a>
 <a href="#orion-book-studio">BOOK STUDIO</a>
 <a href="#contact">CONTACT</a>
+</div>
 </div>
 </nav>
 
