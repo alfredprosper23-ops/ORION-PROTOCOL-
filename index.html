@@ -976,14 +976,16 @@ Observe. Think. Create.
   }
 
   function getBookData() {
-    return {
-      id: activeId,
-      title: title.value.trim(),
-      author: author.value.trim(),
-      category: category.value,
-      chapters: chapters,
-      updatedAt: new Date().toISOString()
-    };
+  return {
+    id: activeId,
+    title: title.value.trim(),
+    author: author.value.trim(),
+    category: category.value,
+    chapters: chapters,
+    pendingChapterTitle: chapterTitle.value,
+    pendingChapterContent: chapterContent.value,
+    updatedAt: new Date().toISOString()
+  };
   }
 
   function hasContent(book) {
@@ -1231,6 +1233,8 @@ Observe. Think. Create.
       title.value = draft.title || "";
       author.value = draft.author || "";
       category.value = draft.category || "Fiction";
+      chapterTitle.value = draft.pendingChapterTitle || "";
+      chapterContent.value = draft.pendingChapterContent || "";
       chapters = Array.isArray(draft.chapters) ? draft.chapters : [];
     } catch (e) {
       chapters = [];
@@ -1353,15 +1357,27 @@ function updateCart() {
   const products = Object.entries(orionCart);
   const total = products.reduce((sum, item) => sum + item[1], 0);
 
+  container.replaceChildren();
+
   if (products.length === 0) {
     container.textContent = "Your cart is empty.";
   } else {
-    container.innerHTML = products.map(([name, quantity]) =>
-      `<div class="cart-line">
-        ${name} — Quantity: ${quantity}
-        <button onclick="removeFromCart('${name}')">Remove</button>
-      </div>`
-    ).join("");
+    products.forEach(([name, quantity]) => {
+      const line = document.createElement("div");
+      line.className = "cart-line";
+
+      const label = document.createElement("span");
+      label.textContent = name + " — Quantity: " + quantity;
+
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = "Remove";
+      button.addEventListener("click", () => removeFromCart(name));
+
+      line.appendChild(label);
+      line.appendChild(button);
+      container.appendChild(line);
+    });
   }
 
   count.textContent = total + (total === 1 ? " item" : " items");
