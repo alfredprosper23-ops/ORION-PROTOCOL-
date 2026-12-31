@@ -990,7 +990,8 @@ Observe. Think. Create.
 
   function hasContent(book) {
     return book.title || book.author ||
-      book.chapters.some(ch => ch.content.trim());
+      book.chapters.some(ch => ch.content.trim()) ||
+      (book.pendingChapterContent || "").trim();
   }
 
   function saveActiveDraft() {
