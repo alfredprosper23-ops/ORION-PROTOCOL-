@@ -1051,6 +1051,7 @@ function renderChapters() {
 
     chapters.forEach((chapter, index) => {
       const item = document.createElement("div");
+      item.className = "book-chapter";
       const heading = document.createElement("h4");
       const content = document.createElement("p");
       const editButton = document.createElement("button");
@@ -1209,7 +1210,7 @@ function renderChapters() {
     chapterContent.value = "";
 
     renderChapters();
-    saveActiveDraft();
+    saveBook(false);
     setStatus("Chapter added.");
   }
 
@@ -1235,8 +1236,19 @@ function renderChapters() {
 
   function exportBook() {
     const book = getBookData();
+    const pendingContent = (book.pendingChapterContent || "").trim();
 
-    if (!hasContent(book)) {
+    const exportChapters = [...chapters];
+
+    if (pendingContent) {
+      exportChapters.push({
+        title: (book.pendingChapterTitle || "").trim() ||
+          "Chapter " + (exportChapters.length + 1),
+        content: pendingContent
+      });
+    }
+
+    if (!hasContent(book) && exportChapters.length === 0) {
       setStatus("There is no manuscript to export.");
       return;
     }
@@ -1246,7 +1258,7 @@ function renderChapters() {
       "\nAUTHOR: " + (book.author || "Not specified") +
       "\nCATEGORY: " + book.category + "\n\n";
 
-    chapters.forEach((chapter, index) => {
+    exportChapters.forEach(chapter => {
       manuscript +=
         chapter.title + "\n\n" +
         chapter.content + "\n\n";
@@ -1263,7 +1275,8 @@ function renderChapters() {
     link.download = (book.title || "ORION-Manuscript") + ".txt";
     link.click();
 
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+
     setStatus("Manuscript exported.");
   }
 
@@ -1340,7 +1353,7 @@ html[dir="rtl"] body {
 }
 
 html[dir="rtl"] .nav-controls,
-html[dir="rtl"] .language-control }
+html[dir="rtl"] .language-control {
   flex-direction: row-reverse;
 }
 
