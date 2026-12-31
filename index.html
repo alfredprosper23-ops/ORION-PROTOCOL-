@@ -1124,8 +1124,6 @@ function renderChapters() {
       chapterList.appendChild(item);
     });
   }
-
-
     chapters.forEach((chapter, index) => {
       const item = document.createElement("div");
       const heading = document.createElement("h4");
@@ -1138,9 +1136,7 @@ function renderChapters() {
       item.appendChild(heading);
       item.appendChild(content);
       chapterList.appendChild(item);
-    });
-  }
-
+    }
   function refreshLibrary() {
     const selector = $("orion-saved-books");
     if (!selector) return;
