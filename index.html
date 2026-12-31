@@ -1072,6 +1072,20 @@ function renderChapters() {
         titleInput.placeholder = "Chapter title";
         titleInput.style.width = "100%";
 
+        const contentInput = document.createElement("textarea");
+        contentInput.value = chapter.content;
+        contentInput.placeholder = "Chapter content";
+        contentInput.style.width = "100%";
+        contentInput.style.minHeight = "200px";
+
+        const updateButton = document.createElement("button");
+        updateButton.textContent = "Save Changes";
+        updateButton.type = "button";
+
+        const cancelButton = document.createElement("button");
+        cancelButton.textContent = "Cancel";
+        cancelButton.type = "button";
+
         item.replaceChildren(
           titleInput,
           contentInput,
@@ -1087,12 +1101,18 @@ function renderChapters() {
             return;
           }
 
-          chapters[index] = {
+          const updatedChapter = {
             title: titleInput.value.trim() || chapter.title,
             content: newContent
           };
 
-          if (!saveBook(false)) return;
+          const previousChapter = chapters[index];
+          chapters[index] = updatedChapter;
+
+          if (!saveBook(false)) {
+            chapters[index] = previousChapter;
+            return;
+          }
 
           renderChapters();
           setStatus("Chapter updated and saved successfully.");
@@ -1108,9 +1128,12 @@ function renderChapters() {
           return;
         }
 
-        chapters.splice(index, 1);
+        const removedChapter = chapters.splice(index, 1)[0];
 
-        if (!saveBook(false)) return;
+        if (!saveBook(false)) {
+          chapters.splice(index, 0, removedChapter);
+          return;
+        }
 
         renderChapters();
         setStatus("Chapter deleted.");
@@ -1124,20 +1147,8 @@ function renderChapters() {
       chapterList.appendChild(item);
     });
   }
-    chapters.forEach((chapter, index) => {
-      const item = document.createElement("div");
-      const heading = document.createElement("h4");
-      const content = document.createElement("p");
 
-      heading.textContent = (index + 1) + ". " + chapter.title;
-      content.textContent = chapter.content;
-      content.style.whiteSpace = "pre-wrap";
-
-      item.appendChild(heading);
-      item.appendChild(content);
-      chapterList.appendChild(item);
-    }
-  function refreshLibrary() {
+   function refreshLibrary() {
     const selector = $("orion-saved-books");
     if (!selector) return;
 
