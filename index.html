@@ -1036,8 +1036,8 @@ Observe. Think. Create.
       return false;
     }
   }
-
-  function renderChapters() {
+   
+function renderChapters() {
     while (chapterList.children.length > 1) {
       chapterList.removeChild(chapterList.lastChild);
     }
@@ -1048,6 +1048,187 @@ Observe. Think. Create.
       chapterList.appendChild(empty);
       return;
     }
+
+    chapters.forEach((chapter, index) => {
+      const item = document.createElement("div");
+      const heading = document.createElement("h4");
+      const content = document.createElement("p");
+      const editButton = document.createElement("button");
+      const deleteButton = document.createElement("button");
+
+      heading.textContent = (index + 1) + ". " + chapter.title;
+      content.textContent = chapter.content;
+      content.style.whiteSpace = "pre-wrap";
+
+      editButton.textContent = "Edit Chapter";
+      deleteButton.textContent = "Delete Chapter";
+
+      editButton.type = "button";
+      deleteButton.type = "button";
+
+      editButton.addEventListener("click", function () {
+        const titleInput = document.createElement("input");
+        titleInput.value = chapter.title;
+        titleInput.placeholder = "Chapter title";
+        titleInput.style.width = "100%";
+
+        const contentInput = document.createElement("textarea");
+        contentInput.value = chapter.content;
+        contentInput.placeholder = "Chapter content";
+        contentInput.style.width = "100%";
+        contentInput.style.minHeight = "200px";
+
+        const updateButton = document.createElement("button");
+        updateButton.textContent = "Save Changes";
+        updateButton.type = "button";
+
+        const cancelButton = document.createElement("button");
+        cancelButton.textContent = "Cancel";
+        cancelButton.type = "button";
+
+        item.replaceChildren(
+          titleInput,
+          contentInput,
+          updateButton,
+          cancelButton
+        );
+
+        updateButton.addEventListener("click", function () {
+          const newContent = contentInput.value.trim();
+
+          if (!newContent) {
+            setStatus("Chapter content cannot be empty.");
+            return;
+          }
+
+          chapters[index] = {
+            title: titleInput.value.trim() || chapter.title,
+            content: newContent
+          };
+
+          if (!saveBook(false)) return;
+
+          renderChapters();
+          setStatus("Chapter updated and saved successfully.");
+        });
+
+        cancelButton.addEventListener("click", function () {
+          renderChapters();
+        });
+      });
+
+      deleteButton.addEventListener("click", function () {
+        if (!confirm("Are you sure you want to delete this chapter?")) {
+          return;
+        }
+
+        chapters.splice(index, 1);
+
+        if (!saveBook(false)) return;
+
+        renderChapters();
+        setStatus("Chapter deleted.");
+      });
+
+      item.appendChild(heading);
+      item.appendChild(content);
+      item.appendChild(editButton);
+      item.appendChild(deleteButton);
+
+      chapterList.appendChild(item);
+    });
+  }
+
+    chapters.forEach((chapter, index) => {
+      const item = document.createElement("div");
+      const heading = document.createElement("h4");
+      const content = document.createElement("p");
+      const editButton = document.createElement("button");
+      const deleteButton = document.createElement("button");
+
+      heading.textContent = (index + 1) + ". " + chapter.title;
+      content.textContent = chapter.content;
+      content.style.whiteSpace = "pre-wrap";
+
+      editButton.textContent = "Edit Chapter";
+      deleteButton.textContent = "Delete Chapter";
+
+      editButton.type = "button";
+      deleteButton.type = "button";
+
+      editButton.addEventListener("click", function () {
+        const titleInput = document.createElement("input");
+        titleInput.value = chapter.title;
+        titleInput.placeholder = "Chapter title";
+        titleInput.style.width = "100%";
+
+        const contentInput = document.createElement("textarea");
+        contentInput.value = chapter.content;
+        contentInput.placeholder = "Chapter content";
+        contentInput.style.width = "100%";
+        contentInput.style.minHeight = "200px";
+
+        const updateButton = document.createElement("button");
+        updateButton.textContent = "Save Changes";
+        updateButton.type = "button";
+
+        const cancelButton = document.createElement("button");
+        cancelButton.textContent = "Cancel";
+        cancelButton.type = "button";
+
+        item.replaceChildren(
+          titleInput,
+          contentInput,
+          updateButton,
+          cancelButton
+        );
+
+        updateButton.addEventListener("click", function () {
+          const newContent = contentInput.value.trim();
+
+          if (!newContent) {
+            setStatus("Chapter content cannot be empty.");
+            return;
+          }
+
+          chapters[index] = {
+            title: titleInput.value.trim() || chapter.title,
+            content: newContent
+          };
+
+          if (!saveBook(false)) return;
+
+          renderChapters();
+          setStatus("Chapter updated and saved successfully.");
+        });
+
+        cancelButton.addEventListener("click", function () {
+          renderChapters();
+        });
+      });
+
+      deleteButton.addEventListener("click", function () {
+        if (!confirm("Are you sure you want to delete this chapter?")) {
+          return;
+        }
+
+        chapters.splice(index, 1);
+
+        if (!saveBook(false)) return;
+
+        renderChapters();
+        setStatus("Chapter deleted.");
+      });
+
+      item.appendChild(heading);
+      item.appendChild(content);
+      item.appendChild(editButton);
+      item.appendChild(deleteButton);
+
+      chapterList.appendChild(item);
+    });
+  }
+
 
     chapters.forEach((chapter, index) => {
       const item = document.createElement("div");
