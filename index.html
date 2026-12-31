@@ -943,7 +943,304 @@ Observe. Think. Create.
 
   </div>
 </section>
+<script>
+(function () {
+  const LIBRARY_KEY = "orionBookStudioLibraryV1";
+  const DRAFT_KEY = "orionBookStudioActiveDraftV1";
 
+  const $ = id => document.getElementById(id);
+
+  const title = $("orion-book-title");
+  const author = $("orion-book-author");
+  const category = $("orion-book-category");
+  const chapterTitle = $("orion-chapter-title");
+  const chapterContent = $("orion-chapter-content");
+  const chapterList = $("orion-chapter-list");
+  const status = $("orion-book-status");
+
+  if (!title || !chapterList) return;
+
+  let chapters = [];
+  let activeId = null;
+
+  function getLibrary() {
+    try {
+      return JSON.parse(localStorage.getItem(LIBRARY_KEY)) || [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function setStatus(message) {
+    status.textContent = message;
+  }
+
+  function getBookData() {
+    return {
+      id: activeId,
+      title: title.value.trim(),
+      author: author.value.trim(),
+      category: category.value,
+      chapters: chapters,
+      updatedAt: new Date().toISOString()
+    };
+  }
+
+  function hasContent(book) {
+    return book.title || book.author ||
+      book.chapters.some(ch => ch.content.trim());
+  }
+
+  function saveActiveDraft() {
+    try {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(getBookData()));
+    } catch (e) {
+      setStatus("Unable to save locally. Check your browser storage.");
+    }
+  }
+
+  function saveBook(showMessage = true) {
+    const book = getBookData();
+
+    if (!hasContent(book)) {
+      setStatus("Write something before saving your manuscript.");
+      return false;
+    }
+
+    if (!book.title) book.title = "Untitled Manuscript";
+    if (!activeId) {
+      activeId = Date.now().toString();
+      book.id = activeId;
+    }
+
+    const library = getLibrary();
+    const index = library.findIndex(item => item.id === activeId);
+
+    if (index >= 0) {
+      library[index] = book;
+    } else {
+      library.push(book);
+    }
+
+    try {
+      localStorage.setItem(LIBRARY_KEY, JSON.stringify(library));
+      saveActiveDraft();
+      refreshLibrary();
+
+      if (showMessage) setStatus("Manuscript saved successfully.");
+      return true;
+    } catch (e) {
+      setStatus("Saving failed. Check your available browser storage.");
+      return false;
+    }
+  }
+
+  function renderChapters() {
+    while (chapterList.children.length > 1) {
+      chapterList.removeChild(chapterList.lastChild);
+    }
+
+    if (chapters.length === 0) {
+      const empty = document.createElement("p");
+      empty.textContent = "No chapters added yet.";
+      chapterList.appendChild(empty);
+      return;
+    }
+
+    chapters.forEach((chapter, index) => {
+      const item = document.createElement("div");
+      const heading = document.createElement("h4");
+      const content = document.createElement("p");
+
+      heading.textContent = (index + 1) + ". " + chapter.title;
+      content.textContent = chapter.content;
+      content.style.whiteSpace = "pre-wrap";
+
+      item.appendChild(heading);
+      item.appendChild(content);
+      chapterList.appendChild(item);
+    });
+  }
+
+  function refreshLibrary() {
+    const selector = $("orion-saved-books");
+    if (!selector) return;
+
+    const library = getLibrary();
+    selector.replaceChildren();
+
+    const first = document.createElement("option");
+    first.value = "";
+    first.textContent = "Select a saved manuscript";
+    selector.appendChild(first);
+
+    library.forEach(book => {
+      const option = document.createElement("option");
+      option.value = book.id;
+      option.textContent = book.title || "Untitled Manuscript";
+      selector.appendChild(option);
+    });
+  }
+
+  function loadBook(id) {
+    const book = getLibrary().find(item => item.id === id);
+
+    if (!book) {
+      setStatus("Manuscript not found.");
+      return;
+    }
+
+    activeId = book.id;
+    title.value = book.title || "";
+    author.value = book.author || "";
+    category.value = book.category || "Fiction";
+    chapters = Array.isArray(book.chapters) ? book.chapters : [];
+
+    chapterTitle.value = "";
+    chapterContent.value = "";
+
+    renderChapters();
+    saveActiveDraft();
+    setStatus("Manuscript opened.");
+  }
+
+  function addChapter() {
+    const content = chapterContent.value.trim();
+
+    if (!content) {
+      setStatus("Enter chapter content first.");
+      return;
+    }
+
+    const name = chapterTitle.value.trim() ||
+      "Chapter " + (chapters.length + 1);
+
+    chapters.push({
+      title: name,
+      content: content
+    });
+
+    chapterTitle.value = "";
+    chapterContent.value = "";
+
+    renderChapters();
+    saveActiveDraft();
+    setStatus("Chapter added.");
+  }
+
+  function startNewBook() {
+    const current = getBookData();
+
+    if (hasContent(current)) {
+      if (!saveBook(false)) return;
+    }
+
+    activeId = null;
+    title.value = "";
+    author.value = "";
+    category.selectedIndex = 0;
+    chapterTitle.value = "";
+    chapterContent.value = "";
+    chapters = [];
+
+    renderChapters();
+    saveActiveDraft();
+    setStatus("New manuscript started. Previous work is saved.");
+  }
+
+  function exportBook() {
+    const book = getBookData();
+
+    if (!hasContent(book)) {
+      setStatus("There is no manuscript to export.");
+      return;
+    }
+
+    let manuscript =
+      "TITLE: " + (book.title || "Untitled Manuscript") +
+      "\nAUTHOR: " + (book.author || "Not specified") +
+      "\nCATEGORY: " + book.category + "\n\n";
+
+    chapters.forEach((chapter, index) => {
+      manuscript +=
+        chapter.title + "\n\n" +
+        chapter.content + "\n\n";
+    });
+
+    const file = new Blob([manuscript], {
+      type: "text/plain;charset=utf-8"
+    });
+
+    const url = URL.createObjectURL(file);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = (book.title || "ORION-Manuscript") + ".txt";
+    link.click();
+
+    URL.revokeObjectURL(url);
+    setStatus("Manuscript exported.");
+  }
+
+  const libraryArea = document.createElement("div");
+  libraryArea.style.margin = "20px 0";
+
+  const libraryLabel = document.createElement("label");
+  libraryLabel.textContent = "Your Saved Manuscripts";
+  libraryLabel.htmlFor = "orion-saved-books";
+
+  const selector = document.createElement("select");
+  selector.id = "orion-saved-books";
+  selector.style.width = "100%";
+
+  const openButton = document.createElement("button");
+  openButton.type = "button";
+  openButton.textContent = "Open Selected Manuscript";
+
+  openButton.addEventListener("click", function () {
+    if (!selector.value) {
+      setStatus("Select a manuscript first.");
+      return;
+    }
+    loadBook(selector.value);
+  });
+
+  libraryArea.appendChild(libraryLabel);
+  libraryArea.appendChild(selector);
+  libraryArea.appendChild(openButton);
+
+  chapterList.parentNode.insertBefore(libraryArea, chapterList);
+
+  $("orion-add-chapter").addEventListener("click", addChapter);
+  $("orion-save-book").addEventListener("click", () => saveBook());
+  $("orion-new-book").addEventListener("click", startNewBook);
+  $("orion-export-book").addEventListener("click", exportBook);
+
+  [title, author, category, chapterTitle, chapterContent]
+    .forEach(field => {
+      field.addEventListener("input", saveActiveDraft);
+      field.addEventListener("change", saveActiveDraft);
+    });
+
+  const savedDraft = localStorage.getItem(DRAFT_KEY);
+
+  if (savedDraft) {
+    try {
+      const draft = JSON.parse(savedDraft);
+      activeId = draft.id || null;
+      title.value = draft.title || "";
+      author.value = draft.author || "";
+      category.value = draft.category || "Fiction";
+      chapters = Array.isArray(draft.chapters) ? draft.chapters : [];
+    } catch (e) {
+      chapters = [];
+    }
+  }
+
+  renderChapters();
+  refreshLibrary();
+})();
+</script>
 <style>
 /* ORION GLOBAL LANGUAGE SYSTEM — RTL SUPPORT */
 
