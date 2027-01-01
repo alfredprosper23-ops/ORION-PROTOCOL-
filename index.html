@@ -1268,6 +1268,153 @@ and (orientation: landscape) {
 
 }
 
+/* =========================================
+   ORION PROTOCOL — GLASS INTERFACE UPGRADE
+========================================= */
+
+:root {
+  --orion-glass: rgba(16, 27, 48, 0.48);
+  --orion-glass-border: rgba(100, 185, 255, 0.25);
+  --orion-blue-glow: rgba(35, 145, 255, 0.16);
+  --orion-purple-glow: rgba(125, 75, 220, 0.09);
+}
+
+/* Main glass panels */
+
+.card,
+.creative-card,
+.store-item,
+.store-options,
+.cart-box,
+.creative-form,
+.book-container {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 10% 0%,
+      var(--orion-blue-glow),
+      transparent 55%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(22, 38, 65, 0.72),
+      rgba(7, 13, 27, 0.76)
+    ) !important;
+  border: 1px solid var(--orion-glass-border) !important;
+  border-radius: 16px !important;
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    inset 0 0 25px rgba(40, 125, 220, 0.035);
+  transition: border-color 0.35s ease,
+              box-shadow 0.35s ease,
+              transform 0.35s ease;
+}
+
+/* Glass reflection */
+
+.card::before,
+.creative-card::before,
+.store-item::before,
+.store-options::before,
+.cart-box::before,
+.creative-form::before,
+.book-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.09),
+    transparent 25%,
+    transparent 70%,
+    rgba(65, 145, 255, 0.045)
+  );
+  border-radius: inherit;
+}
+
+/* Keep content above the reflection */
+
+.card > *,
+.creative-card > *,
+.store-item > *,
+.store-options > *,
+.cart-box > *,
+.creative-form > *,
+.book-container > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Blue and purple atmospheric lighting */
+
+section {
+  background-color: transparent;
+}
+
+section::after {
+  pointer-events: none;
+}
+
+/* Glass hover response */
+
+.card:hover,
+.creative-card:hover,
+.store-item:hover,
+.book-container:hover {
+  border-color: rgba(85, 190, 255, 0.55) !important;
+  box-shadow:
+    0 15px 45px rgba(0, 90, 210, 0.16),
+    0 0 20px rgba(40, 135, 255, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transform: translateY(-4px);
+}
+
+/* Glass navigation */
+
+nav {
+  background: rgba(4, 9, 19, 0.72) !important;
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border-bottom: 1px solid rgba(95, 180, 255, 0.28);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Glass form fields */
+
+input,
+select,
+textarea {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Mobile glass refinement */
+
+@media (max-width: 700px) {
+  .card,
+  .creative-card,
+  .store-item,
+  .store-options,
+  .cart-box,
+  .creative-form,
+  .book-container {
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .card:hover,
+  .creative-card:hover,
+  .store-item:hover,
+  .book-container:hover {
+    transform: none;
+  }
+}
+
 </style>
 </head>
 
