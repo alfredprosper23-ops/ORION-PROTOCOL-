@@ -1414,7 +1414,41 @@ textarea {
     transform: none;
   }
 }
+/* ORION PROTOCOL — GLASS CONTENT VISIBILITY FIX */
 
+.card,
+.creative-card,
+.store-item,
+.store-options,
+.cart-box,
+.creative-form,
+.book-container {
+  isolation: isolate;
+}
+
+.card::before,
+.creative-card::before,
+.store-item::before,
+.store-options::before,
+.cart-box::before,
+.creative-form::before,
+.book-container::before {
+  z-index: 0;
+  pointer-events: none;
+}
+
+.card > *,
+.creative-card > *,
+.store-item > *,
+.store-options > *,
+.cart-box > *,
+.creative-form > *,
+.book-container > * {
+  position: relative;
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
+  }
 </style>
 </head>
 
