@@ -556,6 +556,194 @@ nav a:hover {
   }
 }
 
+/* =====================================
+   ORION PROTOCOL — STEP 2
+   CINEMATIC HERO SECTION
+===================================== */
+
+.hero {
+  position: relative;
+  min-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 110px 24px 100px;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(0, 110, 255, 0.13),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at 80% 20%,
+      rgba(100, 40, 180, 0.09),
+      transparent 45%
+    );
+}
+
+/* Atmospheric lighting */
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      135deg,
+      transparent 35%,
+      rgba(0, 120, 255, 0.06),
+      transparent 70%
+    );
+  animation: orionAtmosphere 8s ease-in-out infinite alternate;
+}
+
+/* Small introductory label */
+
+.hero .tag {
+  color: #55baff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+  opacity: 0.9;
+}
+
+/* Main cinematic heading */
+
+.hero h1 {
+  font-size: clamp(54px, 10vw, 112px);
+  line-height: 0.98;
+  font-weight: 900;
+  letter-spacing: -4px;
+  margin: 0;
+  color: #f4f7ff;
+  text-shadow:
+    0 0 25px rgba(0, 110, 255, 0.16);
+  animation: orionHeroReveal 1.2s ease both;
+}
+
+.hero h1 span {
+  background: linear-gradient(
+    90deg,
+    #55baff,
+    #dceaff,
+    #668dff
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(
+    0 0 18px rgba(0, 110, 255, 0.25)
+  );
+}
+
+/* Hero description */
+
+.hero p {
+  max-width: 650px;
+  margin: 28px auto 34px;
+  color: rgba(220, 230, 245, 0.75);
+  font-size: clamp(14px, 2vw, 17px);
+  line-height: 1.9;
+  letter-spacing: 0.3px;
+  animation: orionHeroReveal 1.5s ease both;
+}
+
+/* Main action button */
+
+.hero .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 28px;
+  border: 1px solid rgba(75, 165, 255, 0.55);
+  border-radius: 6px;
+  background: rgba(15, 35, 65, 0.55);
+  color: #eaf5ff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-decoration: none;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    0 0 22px rgba(0, 110, 255, 0.12),
+    inset 0 0 15px rgba(0, 110, 255, 0.05);
+  transition: all 0.35s ease;
+  animation: orionHeroReveal 1.8s ease both;
+}
+
+.hero .button:hover {
+  background: rgba(0, 100, 220, 0.2);
+  border-color: #55baff;
+  box-shadow:
+    0 0 30px rgba(0, 130, 255, 0.3),
+    inset 0 0 15px rgba(0, 130, 255, 0.1);
+  transform: translateY(-3px);
+}
+
+/* Entrance animation */
+
+@keyframes orionHeroReveal {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Atmospheric movement */
+
+@keyframes orionAtmosphere {
+  from {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 600px) {
+  .hero {
+    min-height: 75vh;
+    padding: 90px 20px 75px;
+  }
+
+  .hero .tag {
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+
+  .hero h1 {
+    font-size: clamp(48px, 13vw, 70px);
+    letter-spacing: -2px;
+  }
+
+  .hero p {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .hero .button {
+    padding: 14px 20px;
+    font-size: 10px;
+  }
+}
+
 </style>
 </head>
 
