@@ -2840,6 +2840,125 @@ WATCH ON YOUTUBE ↗
 </div>
 </section>
 
+<!-- ORION PROTOCOL SHOWCASE GALLERY -->
+
+<section id="orion-showcase" class="orion-showcase">
+
+  <div class="orion-showcase-header">
+
+    <div class="tag">04 / THE CREATIVE ARCHIVE</div>
+
+    <h2>BEYOND IMAGINATION.</h2>
+
+    <p>
+      Explore the creations, identities and cinematic
+      worlds emerging from ORION PROTOCOL.
+    </p>
+
+  </div>
+
+  <div class="orion-gallery-filters">
+
+    <button type="button"
+      class="orion-gallery-filter active"
+      data-filter="all">
+      ALL
+    </button>
+
+    <button type="button"
+      class="orion-gallery-filter"
+      data-filter="merchandise">
+      MERCHANDISE
+    </button>
+
+    <button type="button"
+      class="orion-gallery-filter"
+      data-filter="noctis">
+      NOCTIS
+    </button>
+
+    <button type="button"
+      class="orion-gallery-filter"
+      data-filter="cinematic">
+      CINEMATIC
+    </button>
+
+    <button type="button"
+      class="orion-gallery-filter"
+      data-filter="artwork">
+      ARTWORK
+    </button>
+
+  </div>
+
+  <div class="orion-gallery-grid">
+
+    <div class="orion-gallery-card" data-category="merchandise">
+      <div class="orion-gallery-art">
+        <span>ORION</span>
+      </div>
+      <div class="orion-gallery-info">
+        <h3>ORION PROTOCOL</h3>
+        <p>Official merchandise collection.</p>
+      </div>
+    </div>
+
+    <div class="orion-gallery-card" data-category="noctis">
+      <div class="orion-gallery-art">
+        <span>NOCTIS</span>
+      </div>
+      <div class="orion-gallery-info">
+        <h3>THE NOCTIS COLLECTION</h3>
+        <p>Not human nor machine.</p>
+      </div>
+    </div>
+
+    <div class="orion-gallery-card" data-category="cinematic">
+      <div class="orion-gallery-art">
+        <span>THE<br>FORGOTTEN ONE</span>
+      </div>
+      <div class="orion-gallery-info">
+        <h3>THE FORGOTTEN ONE</h3>
+        <p>A cinematic universe.</p>
+      </div>
+    </div>
+
+    <div class="orion-gallery-card" data-category="artwork">
+      <div class="orion-gallery-art">
+        <span>CREATION</span>
+      </div>
+      <div class="orion-gallery-info">
+        <h3>VISUAL EXPERIMENTS</h3>
+        <p>Ideas beyond conventional limits.</p>
+      </div>
+    </div>
+
+    <div class="orion-gallery-card" data-category="merchandise">
+      <div class="orion-gallery-art">
+        <span>BEYOND</span>
+      </div>
+      <div class="orion-gallery-info">
+        <h3>BEYOND IMAGINATION</h3>
+        <p>Wear the identity.</p>
+      </div>
+    </div>
+
+    <div class="orion-gallery-card" data-category="cinematic">
+      <div class="orion-gallery-art">
+        <span>UNKNOWN<br>REALITY</span>
+      </div>
+      <div class="orion-gallery-info">
+        <h3>UNKNOWN REALITY</h3>
+        <p>Explore the unknown.</p>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- END ORION PROTOCOL SHOWCASE GALLERY -->
+
 <section id="channels">
 <div class="tag">03 / OFFICIAL CHANNELS</div>
 <h2 class="heading">Follow the signal.</h2>
@@ -3798,6 +3917,65 @@ document.addEventListener("DOMContentLoaded", () => {
 </script>
 
 <!-- END ORION PROTOCOL CINEMATIC INTRO SCRIPT -->
+  
+<!-- ORION PROTOCOL SHOWCASE GALLERY SCRIPT -->
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const gallery = document.getElementById("orion-showcase");
+
+  if (!gallery) return;
+
+  const filters = gallery.querySelectorAll(
+    ".orion-gallery-filter"
+  );
+
+  const cards = gallery.querySelectorAll(
+    ".orion-gallery-card"
+  );
+
+  filters.forEach(function (button) {
+
+    button.addEventListener("click", function () {
+
+      const selectedFilter = button.dataset.filter;
+
+      filters.forEach(function (filter) {
+        filter.classList.remove("active");
+        filter.setAttribute("aria-pressed", "false");
+      });
+
+      button.classList.add("active");
+      button.setAttribute("aria-pressed", "true");
+
+      cards.forEach(function (card) {
+
+        const category = card.dataset.category;
+
+        card.hidden = !(
+          selectedFilter === "all" ||
+          category === selectedFilter
+        );
+
+      });
+
+    });
+
+  });
+
+  filters.forEach(function (button) {
+    button.setAttribute(
+      "aria-pressed",
+      button.classList.contains("active") ? "true" : "false"
+    );
+  });
+
+});
+</script>
+
+<!-- END ORION PROTOCOL SHOWCASE GALLERY SCRIPT -->
+
 </body>
 </html>
   
