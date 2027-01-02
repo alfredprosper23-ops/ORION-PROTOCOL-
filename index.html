@@ -1628,11 +1628,190 @@ textarea {
     transition-duration: .01ms !important;
   }
   }
+  /* =====================================
+   ORION PROTOCOL — SHOWCASE GALLERY
+===================================== */
+
+.orion-showcase {
+  position: relative;
+  overflow: hidden;
+  padding: 80px 6%;
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(20, 100, 190, .16),
+      transparent 65%
+    ),
+    #050a13;
+  border-top: 1px solid rgba(75, 160, 255, .2);
+}
+
+.orion-showcase-header {
+  text-align: center;
+  max-width: 750px;
+  margin: 0 auto 38px;
+}
+
+.orion-showcase-header h2 {
+  color: #eaf5ff;
+  font-size: clamp(28px, 5vw, 43px);
+  letter-spacing: 2px;
+}
+
+.orion-showcase-header p {
+  color: #9eb2ca;
+  margin-top: 12px;
+  line-height: 1.7;
+}
+
+.orion-gallery-filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 30px 0;
+}
+
+.orion-gallery-filter {
+  padding: 10px 18px;
+  color: #a9c9e8;
+  background: rgba(10, 25, 45, .75);
+  border: 1px solid #244b70;
+  cursor: pointer;
+  letter-spacing: 1px;
+  font-size: 11px;
+  transition: .3s ease;
+}
+
+.orion-gallery-filter:hover,
+.orion-gallery-filter.active {
+  color: white;
+  border-color: #55baff;
+  background: rgba(20, 100, 180, .25);
+  box-shadow: 0 0 18px rgba(30, 130, 255, .15);
+}
+
+.orion-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.orion-gallery-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 240px;
+  border: 1px solid rgba(80, 155, 230, .22);
+  border-radius: 12px;
+  background: linear-gradient(145deg, #10213a, #070d18);
+  transition: transform .35s ease, border-color .35s ease;
+}
+
+.orion-gallery-card:hover {
+  transform: translateY(-6px);
+  border-color: #55baff;
+}
+
+.orion-gallery-card[hidden] {
+  display: none !important;
+}
+
+.orion-gallery-art {
+  min-height: 190px;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  text-align: center;
+  background:
+    radial-gradient(circle, rgba(20, 105, 190, .3), transparent 65%);
+}
+
+.orion-gallery-art span {
+  color: #65caff;
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-shadow: 0 0 25px rgba(30, 140, 255, .4);
+}
+
+.orion-gallery-info {
+  padding: 16px 18px;
+  background: rgba(4, 10, 20, .85);
+}
+
+.orion-gallery-info h3 {
+  color: #e8f4ff;
+  font-size: 15px;
+}
+
+.orion-gallery-info p {
+  color: #91a9c3;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+@media (max-width: 700px) {
+  .orion-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .orion-gallery-card {
+    min-height: 190px;
+  }
+
+  .orion-gallery-art {
+    min-height: 145px;
+  }
+}
+
+@media (max-width: 420px) {
+  .orion-gallery-grid {
+    grid-template-columns: 1fr;
+  }
+  }
 </style>
 </head>
 
 <body>
+<!-- ORION PROTOCOL CINEMATIC INTRO -->
 
+<div class="orion-intro" id="orion-intro" hidden
+     role="dialog" aria-label="ORION PROTOCOL introduction">
+
+  <div class="orion-intro-content">
+
+    <img
+      src="logo.png"
+      alt="ORION PROTOCOL emblem"
+      class="orion-intro-logo"
+    >
+
+    <div class="orion-intro-name">
+      ORION PROTOCOL
+    </div>
+
+    <div class="orion-intro-tagline">
+      BEYOND IMAGINATION
+    </div>
+
+    <div class="orion-intro-line"></div>
+
+  </div>
+
+  <button
+    type="button"
+    class="orion-intro-skip"
+    id="orion-intro-skip"
+  >
+    SKIP INTRO →
+  </button>
+
+</div>
+
+<!-- END CINEMATIC INTRO -->
 <nav>
 <a href="index.html" class="brand">
 <img src="logo.png" alt="ORION PROTOCOL Logo">
@@ -3559,7 +3738,66 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 </script>
+<!-- ORION PROTOCOL CINEMATIC INTRO SCRIPT -->
 
+<script>
+(() => {
+
+  const intro = document.getElementById("orion-intro");
+  const skip = document.getElementById("orion-intro-skip");
+
+  if (!intro || !skip) return;
+
+  const storageKey = "orionIntroSeen";
+
+  let alreadySeen = false;
+
+  try {
+    alreadySeen = sessionStorage.getItem(storageKey) === "true";
+  } catch (error) {
+    console.warn("Intro session storage unavailable.");
+  }
+
+  if (alreadySeen) return;
+
+  intro.hidden = false;
+  document.body.style.overflow = "hidden";
+
+  let closed = false;
+
+  function closeIntro() {
+
+    if (closed) return;
+    closed = true;
+
+    try {
+      sessionStorage.setItem(storageKey, "true");
+    } catch (error) {
+      // Continue without saved session preference.
+    }
+
+    intro.classList.add("is-exiting");
+    document.body.style.overflow = "";
+
+    setTimeout(() => {
+      intro.hidden = true;
+      intro.remove();
+    }, 900);
+
+  }
+
+  skip.addEventListener("click", closeIntro);
+
+  const duration = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches ? 1800 : 6200;
+
+  setTimeout(closeIntro, duration);
+
+})();
+</script>
+
+<!-- END ORION PROTOCOL CINEMATIC INTRO SCRIPT -->
 </body>
 </html>
   
