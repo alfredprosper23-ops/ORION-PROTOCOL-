@@ -1449,6 +1449,185 @@ textarea {
   opacity: 1;
   visibility: visible;
   }
+  /* ORION PROTOCOL — CINEMATIC INTRO */
+
+.orion-intro[hidden] {
+  display: none !important;
+}
+
+.orion-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at center,
+    rgba(12,57,105,.35), transparent 55%),
+    #02040a;
+  transition: opacity .85s ease, visibility .85s ease;
+}
+
+.orion-intro.is-exiting {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.orion-intro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(55,145,255,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(55,145,255,.035) 1px, transparent 1px);
+  background-size: 55px 55px;
+  mask-image: radial-gradient(ellipse, black, transparent 80%);
+}
+
+.orion-intro::after {
+  content: "";
+  position: absolute;
+  width: min(75vw,520px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(55,155,255,.15);
+  border-radius: 50%;
+  box-shadow:
+    0 0 70px rgba(0,110,255,.12),
+    inset 0 0 70px rgba(0,110,255,.08);
+  animation: orionIntroOrbit 7s linear infinite;
+}
+
+.orion-intro-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.orion-intro-logo {
+  width: clamp(105px,20vw,155px);
+  height: clamp(105px,20vw,155px);
+  object-fit: contain;
+  filter:
+    drop-shadow(0 0 12px rgba(35,145,255,.75))
+    drop-shadow(0 0 35px rgba(0,100,255,.35));
+  animation: orionIntroLogo 1.5s ease both;
+}
+
+.orion-intro-name {
+  margin-top: 28px;
+  color: #f2f8ff;
+  font-size: clamp(22px,5vw,43px);
+  font-weight: 900;
+  letter-spacing: clamp(3px,1vw,9px);
+  line-height: 1.2;
+  white-space: nowrap;
+  text-shadow: 0 0 25px rgba(55,155,255,.3);
+  animation: orionIntroText 1.3s ease .45s both;
+}
+
+.orion-intro-tagline {
+  margin-top: 13px;
+  color: #58baff;
+  font-size: clamp(10px,2.5vw,14px);
+  letter-spacing: 5px;
+  font-weight: 600;
+  animation: orionIntroText 1.2s ease .9s both;
+}
+
+.orion-intro-line {
+  width: 0;
+  height: 1px;
+  margin-top: 27px;
+  background: linear-gradient(
+    90deg, transparent, #168cff,
+    #b5e4ff, #168cff, transparent
+  );
+  box-shadow: 0 0 12px #168cff;
+  animation: orionIntroLine 1.5s ease 1.1s forwards;
+}
+
+.orion-intro-skip {
+  position: absolute;
+  z-index: 5;
+  right: 25px;
+  bottom: 28px;
+  padding: 10px 17px;
+  border: 1px solid rgba(80,170,255,.4);
+  background: rgba(5,15,30,.65);
+  color: #b9dcff;
+  font-size: 11px;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+
+.orion-intro-skip:hover {
+  border-color: #58baff;
+  color: white;
+  box-shadow: 0 0 18px rgba(40,145,255,.3);
+}
+
+@keyframes orionIntroLogo {
+  from {
+    opacity: 0;
+    transform: scale(.65);
+    filter: blur(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: drop-shadow(0 0 18px rgba(35,145,255,.65));
+  }
+}
+
+@keyframes orionIntroText {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes orionIntroLine {
+  to {
+    width: min(75vw,310px);
+  }
+}
+
+@keyframes orionIntroOrbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width:480px) {
+  .orion-intro-name {
+    letter-spacing: 3px;
+  }
+  .orion-intro-tagline {
+    letter-spacing: 3px;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .orion-intro *,
+  .orion-intro::after {
+    animation: none !important;
+    transition-duration: .01ms !important;
+  }
+  }
 </style>
 </head>
 
